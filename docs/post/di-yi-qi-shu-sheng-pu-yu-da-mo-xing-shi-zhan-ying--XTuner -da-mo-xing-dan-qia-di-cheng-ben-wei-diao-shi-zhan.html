@@ -4,9 +4,9 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href='/blog/primer.css' rel='stylesheet' />
     
-    <link rel="icon" href="https://github.githubassets.com/favicons/favicon.svg"><script>
+    <link rel="icon" href="/img/orbit.svg"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
@@ -29,7 +29,7 @@
 <meta property="og:url" content="https://mattheliu.github.io/post/di-yi-qi-shu-sheng-pu-yu-da-mo-xing-shi-zhan-ying--XTuner%20-da-mo-xing-dan-qia-di-cheng-ben-wei-diao-shi-zhan.html">
 <meta property="og:image" content="https://github.githubassets.com/favicons/favicon.svg">
 <title>第一期书生浦语大模型实战营-XTuner 大模型单卡低成本微调实战</title>
-<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+<link href="/blog/starry.css" rel="stylesheet" />
 
 
 </head>
@@ -70,10 +70,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 
 
 <body>
+    <nav aria-label="站点导航" style="display:flex;gap:1.35rem;align-items:center;font-size:15px;margin-bottom:1.5rem;min-height:40px"><a href="/blog/">← 博客</a><a href="/zh/">刘卓鑫的工作台</a></nav>
     <div id="header">
 <h1 class="postTitle">第一期书生浦语大模型实战营-XTuner 大模型单卡低成本微调实战</h1>
 <div class="title-right">
-    <a href="https://mattheliu.github.io" id="buttonHome" class="btn btn-invisible circle" title="首页">
+    <a href="/blog/" id="buttonHome" class="btn btn-invisible circle" title="首页">
         <svg class="octicon" width="16" height="16">
             <path id="pathHome" fill-rule="evenodd"></path>
         </svg>
@@ -127,7 +128,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <li><strong><a href="http://arxiv.org/abs/2106.09685" rel="nofollow">LoRA</a></strong> :     😳 → 🛵</li>
 <li><strong><a href="http://arxiv.org/abs/2305.14314" rel="nofollow">QLoRA</a></strong> :   😳 → 🏍</li>
 </ul>
-<p><a target="_blank" rel="noopener noreferrer" href="imgs/cat_fly.png"><img src="imgs/cat_fly.png" alt="WOZJXUtaKlEk9S4.png" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/imgs/cat_fly.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/imgs/cat_fly.png" alt="WOZJXUtaKlEk9S4.png" style="max-width: 100%;"></a></p>
 <h2>2 快速上手</h2>
 <h3>2.1 平台</h3>
 <p>Ubuntu + Anaconda + CUDA/CUDNN + 8GB nvidia显卡</p>
@@ -166,7 +167,7 @@ xtuner list-cfg</pre></div>
 <blockquote>
 <p>假如显示bash: xtuner: command not found的话可以考虑在终端输入 export PATH=$PATH:'/root/.local/bin'</p>
 </blockquote>
-<p><a target="_blank" rel="noopener noreferrer" href="imgs/cfgs.png"><img src="imgs/cfgs.png" alt="QCgmlv1VpU3fZPk.png" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/imgs/cfgs.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/imgs/cfgs.png" alt="QCgmlv1VpU3fZPk.png" style="max-width: 100%;"></a></p>
 <p>拷贝一个配置文件到当前目录：<br>
 <code class="notranslate"># xtuner copy-cfg ${CONFIG_NAME} ${SAVE_PATH}</code></p>
 <p>在本案例中即：（注意最后有个英文句号，代表复制到当前路径）</p>
@@ -414,8 +415,8 @@ xtuner chat ./merged --prompt-template internlm_chat
 </thead>
 <tbody>
 <tr>
-<td><a target="_blank" rel="noopener noreferrer" href="imgs/beforeFT.png"><img src="imgs/beforeFT.png" alt="O23QD48iFSZMfbr.png" style="max-width: 100%;"></a></td>
-<td><a target="_blank" rel="noopener noreferrer" href="imgs/afterFT.png"><img src="imgs/afterFT.png" alt="L1sqmGgE6h2exWP.png" style="max-width: 100%;"></a></td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/imgs/beforeFT.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/imgs/beforeFT.png" alt="O23QD48iFSZMfbr.png" style="max-width: 100%;"></a></td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/imgs/afterFT.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/imgs/afterFT.png" alt="L1sqmGgE6h2exWP.png" style="max-width: 100%;"></a></td>
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>
@@ -525,7 +526,7 @@ xtuner chat ./merged --prompt-template internlm_chat
 <p><strong>以</strong> <strong><a href="https://github.com/abachaa/Medication_QA_MedInfo2019">Medication QA</a></strong> <strong>数据集为例</strong></p>
 </blockquote>
 <p><strong>原格式：(.xlsx)</strong></p>
-<p><a target="_blank" rel="noopener noreferrer" href="imgs/medqa2019samples.png"><img src="imgs/medqa2019samples.png" alt="gjKLFUNWAx2dZDS.png" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/imgs/medqa2019samples.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/imgs/medqa2019samples.png" alt="gjKLFUNWAx2dZDS.png" style="max-width: 100%;"></a></p>
 <markdown-accessiblity-table><table role="table">
 <thead>
 <tr>
@@ -597,12 +598,12 @@ Step3: The output file is .jsonL. It looks like:
 Step4: All "system" value changes to "You are a professional, highly experienced doctor professor. You always provide accurate, comprehensive, and detailed answers based on the patients' questions."
 </code></pre>
 <blockquote>
-<p>ChatGPT 生成的 python 代码见本仓库的 <a href="./xlsx2jsonl.py">xlsx2jsonl.py</a></p>
+<p>ChatGPT 生成的 python 代码见本仓库的 <a href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/xlsx2jsonl.py">xlsx2jsonl.py</a></p>
 </blockquote>
 <p>执行 python 脚本，获得格式化后的数据集：</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate">python xlsx2jsonl.py</pre></div>
 <p><strong>格式化后的数据集长这样：</strong><br>
-<a target="_blank" rel="noopener noreferrer" href="imgs/dataProcessed.png"><img src="imgs/dataProcessed.png" alt="uOCJXwbfzKRWSBE.png" style="max-width: 100%;"></a></p>
+<a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/imgs/dataProcessed.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/imgs/dataProcessed.png" alt="uOCJXwbfzKRWSBE.png" style="max-width: 100%;"></a></p>
 <p>此时，当然也可以对数据进行训练集和测试集的分割，同样可以让 ChatGPT 写 python 代码。当然如果你没有严格的科研需求、不在乎“训练集泄露”的问题，也可以不做训练集与测试集的分割。</p>
 <h4>3.2.2 划分训练集和测试集</h4>
 <pre lang="text" class="notranslate"><code class="notranslate">my .jsonL file looks like:
@@ -629,7 +630,7 @@ Step2, count the amount of the "conversation" elements.
 Step3, randomly split all "conversation" elements by 7:3. Targeted structure is same as the input.
 Step4, save the 7/10 part as train.jsonl. save the 3/10 part as test.jsonl
 </code></pre>
-<p>生成的python代码见 <a href="./split2train_and_test.py">split2train_and_test.py</a></p>
+<p>生成的python代码见 <a href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/split2train_and_test.py">split2train_and_test.py</a></p>
 <h3>3.3 开始自定义微调</h3>
 <p>此时，我们重新建一个文件夹来玩“微调自定义数据集”</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate">mkdir <span class="pl-k">~</span>/ft-medqa <span class="pl-k">&amp;&amp;</span> <span class="pl-c1">cd</span> <span class="pl-k">~</span>/ft-medqa</pre></div>
@@ -674,7 +675,7 @@ train_dataset = dict(
     shuffle_before_pack=True,
     pack_to_max_length=pack_to_max_length)</pre></div>
 <h4>3.3.2 <strong>XTuner！启动！</strong></h4>
-<p><a target="_blank" rel="noopener noreferrer" href="imgs/ysqd.png"><img src="imgs/ysqd.png" alt="tH8udZzECYl5are.png" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/imgs/ysqd.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/imgs/ysqd.png" alt="tH8udZzECYl5are.png" style="max-width: 100%;"></a></p>
 <div class="highlight highlight-source-shell"><pre class="notranslate">xtuner train internlm_chat_7b_qlora_medqa2019_e3.py --deepspeed deepspeed_zero2</pre></div>
 <h4>3.3.3 pth 转 huggingface</h4>
 <p>同前述，这里不赘述了。<a href="#236-%E5%B0%86%E5%BE%97%E5%88%B0%E7%9A%84-pth-%E6%A8%A1%E5%9E%8B%E8%BD%AC%E6%8D%A2%E4%B8%BA-huggingface-%E6%A8%A1%E5%9E%8B%E5%8D%B3%E7%94%9F%E6%88%90adapter%E6%96%87%E4%BB%B6%E5%A4%B9">将得到的-pth-模型转换为-huggingface-模型即生成adapter文件夹</a></p>
@@ -695,7 +696,7 @@ train_dataset = dict(
 </li>
 </ul>
 <p>一条调用网页搜索插件查询“上海明天天气”的数据样本示例如下图所示：<br>
-<a target="_blank" rel="noopener noreferrer" href="imgs/msagent_data.png"><img src="imgs/msagent_data.png" alt="BlgfEqpiRFO5G6L.png" style="max-width: 100%;"></a></p>
+<a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/imgs/msagent_data.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/imgs/msagent_data.png" alt="BlgfEqpiRFO5G6L.png" style="max-width: 100%;"></a></p>
 <h3>4.2 微调步骤</h3>
 <h4>4.2.1 准备工作</h4>
 <blockquote>
@@ -739,7 +740,7 @@ git lfs clone https://www.modelscope.cn/xtuner/internlm-7b-qlora-msagent-react.g
 <p><strong>开始 chat 之前，还要加个 serper 的环境变量：</strong></p>
 <p>去 serper.dev 免费注册一个账号，生成自己的 api key。这个东西是用来给 lagent 去获取 google 搜索的结果的。等于是 serper.dev 帮你去访问 google，而不是从你自己本地去访问 google 了。</p>
 </blockquote>
-<p><a target="_blank" rel="noopener noreferrer" href="imgs/serper.png"><img src="imgs/serper.png" alt="kDSdpQrhHfTWYsc.png" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/imgs/serper.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/imgs/serper.png" alt="kDSdpQrhHfTWYsc.png" style="max-width: 100%;"></a></p>
 <p>添加 serper api key 到环境变量：</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-k">export</span> SERPER_API_KEY=abcdefg</pre></div>
 <h4>4.3.3 xtuner + agent，启动！</h4>
@@ -748,8 +749,8 @@ git lfs clone https://www.modelscope.cn/xtuner/internlm-7b-qlora-msagent-react.g
 <p>xtuner chat 增加 --lagent 参数后，报错 <code class="notranslate">TypeError: transfomers.modelsauto.auto factory. BaseAutoModelClass.from pretrained() got multiple values for keyword argument "trust remote code"</code></p>
 <p>注释掉已安装包中的代码：</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate">vim /root/xtuner019/xtuner/xtuner/tools/chat.py</pre></div>
-<p><a target="_blank" rel="noopener noreferrer" href="imgs/bugfix1.png"><img src="imgs/bugfix1.png" alt="NfHAV1b4zqYv5kR.png" style="max-width: 100%;"></a></p>
-<p><a target="_blank" rel="noopener noreferrer" href="imgs/bugfix2.png"><img src="imgs/bugfix2.png" alt="YTpz1qemiojk5Bg.png" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/imgs/bugfix1.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/imgs/bugfix1.png" alt="NfHAV1b4zqYv5kR.png" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/imgs/bugfix2.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/imgs/bugfix2.png" alt="YTpz1qemiojk5Bg.png" style="max-width: 100%;"></a></p>
 <h2>5 其他已知问题和解决方案：</h2>
 <p><a href="https://docs.qq.com/doc/DY1d2ZVFlbXlrUERj" rel="nofollow">https://docs.qq.com/doc/DY1d2ZVFlbXlrUERj</a></p>
 <p>小作业助教老师会在社群中公布。<br>
@@ -779,8 +780,8 @@ nvidia-cuda-runtime-cu12      12.1.105
 <p>构建数据集，使用 XTuner 微调 InternLM-Chat-7B 模型, 让模型学习到它是你的智能小助手，效果如下图所示，本作业训练出来的模型的输出需要<strong>将不要葱姜蒜大佬</strong>替换成自己名字或昵称！</p>
 <p><strong>微调前</strong>（回答比较官方）</p>
 <p><strong>微调后</strong>（对自己的身份有了清晰的认知）<br>
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/mattheliu/gitblog/assets/102272920/4acb5bd6-35dc-4d2a-b422-2a102888dca6"><img src="https://github.com/mattheliu/gitblog/assets/102272920/4acb5bd6-35dc-4d2a-b422-2a102888dca6" alt="Pasted image 20240125160938" style="max-width: 100%;"></a></p>
-<p>作业参考答案：<a href="https://github.com/InternLM/tutorial/blob/main/xtuner/self.md">https://github.com/InternLM/tutorial/blob/main/xtuner/self.md</a></p>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/4acb5bd6-35dc-4d2a-b422-2a102888dca6"><img loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/4acb5bd6-35dc-4d2a-b422-2a102888dca6" alt="Pasted image 20240125160938" style="max-width: 100%;"></a></p>
+<p>作业参考答案：<a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/self.md">https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/xtuner/self.md</a></p>
 <p><strong>进阶作业：</strong></p>
 <ul>
 <li>将训练好的Adapter模型权重上传到 OpenXLab、Hugging Face 或者 MoelScope 任一一平台。<br>
@@ -804,7 +805,7 @@ nvidia-cuda-runtime-cu12      12.1.105
 <div class="comments" id="comments"></div>
 
 </div>
-    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://mattheliu.github.io">Leonliuzx-Blog</a></div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="/blog/">Leonliuzx-Blog</a></div>
 <div id="footer2">
     <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
 </div>

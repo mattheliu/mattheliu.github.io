@@ -4,9 +4,9 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href='/blog/primer.css' rel='stylesheet' />
     
-    <link rel="icon" href="https://github.githubassets.com/favicons/favicon.svg"><script>
+    <link rel="icon" href="/img/orbit.svg"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://mattheliu.github.io/post/di-yi-qi-shu-sheng-pu-yu-da-mo-xing-shi-zhan-ying--OpenCompass%20-da-mo-xing-ping-ce.html">
 <meta property="og:image" content="https://github.githubassets.com/favicons/favicon.svg">
 <title>第一期书生浦语大模型实战营-OpenCompass 大模型评测</title>
-<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+<link href="/blog/starry.css" rel="stylesheet" />
 
 
 </head>
@@ -62,10 +62,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 
 
 <body>
+    <nav aria-label="站点导航" style="display:flex;gap:1.35rem;align-items:center;font-size:15px;margin-bottom:1.5rem;min-height:40px"><a href="/blog/">← 博客</a><a href="/zh/">刘卓鑫的工作台</a></nav>
     <div id="header">
 <h1 class="postTitle">第一期书生浦语大模型实战营-OpenCompass 大模型评测</h1>
 <div class="title-right">
-    <a href="https://mattheliu.github.io" id="buttonHome" class="btn btn-invisible circle" title="首页">
+    <a href="/blog/" id="buttonHome" class="btn btn-invisible circle" title="首页">
         <svg class="octicon" width="16" height="16">
             <path id="pathHome" fill-rule="evenodd"></path>
         </svg>
@@ -103,7 +104,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </li>
 </ul>
 <h2>工具架构</h2>
-<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/tonysy/opencompass/assets/7881589/374d9cec-2ebc-442a-ab11-191a7d5cf5e9"><img src="https://github.com/tonysy/opencompass/assets/7881589/374d9cec-2ebc-442a-ab11-191a7d5cf5e9" alt="framework-cn" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/374d9cec-2ebc-442a-ab11-191a7d5cf5e9"><img loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/374d9cec-2ebc-442a-ab11-191a7d5cf5e9" alt="framework-cn" style="max-width: 100%;"></a></p>
 <ul>
 <li>模型层：大模型评测所涉及的主要模型种类，OpenCompass以基座模型和对话模型作为重点评测对象。</li>
 <li>能力层：OpenCompass从本方案从通用能力和特色能力两个方面来进行评测维度设计。在模型通用能力方面，从语言、知识、理解、推理、安全等多个能力维度进行评测。在特色能力方面，从长文本、代码、工具、知识增强等维度进行评测。</li>
@@ -134,7 +135,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>OpenCompass采取的主观评测方案是指借助受试者的主观判断对具有对话能力的大语言模型进行能力评测。在具体实践中，我们提前基于模型的能力维度构建主观测试问题集合，并将不同模型对于同一问题的不同回复展现给受试者，收集受试者基于主观感受的评分。由于主观测试成本高昂，本方案同时也采用使用性能优异的大语言模拟人类进行主观打分。在实际评测中，本文将采用真实人类专家的主观评测与基于模型打分的主观评测相结合的方式开展模型能力评估。</p>
 <p>在具体开展主观评测时，OpenComapss采用<strong>单模型回复满意度统计</strong>和<strong>多模型满意度比较</strong>两种方式开展具体的评测工作。</p>
 <h1>快速开始</h1>
-<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/open-compass/opencompass/assets/22607038/d063cae0-3297-4fd2-921a-366e0a24890b"><img src="https://github.com/open-compass/opencompass/assets/22607038/d063cae0-3297-4fd2-921a-366e0a24890b" alt="image" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/d063cae0-3297-4fd2-921a-366e0a24890b"><img loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/d063cae0-3297-4fd2-921a-366e0a24890b" alt="image" style="max-width: 100%;"></a></p>
 <h2>概览</h2>
 <p>在 OpenCompass 中评估一个模型通常包括以下几个阶段：<strong>配置</strong> -&gt; <strong>推理</strong> -&gt; <strong>评估</strong> -&gt; <strong>可视化</strong>。</p>
 <p><strong>配置</strong>：这是整个工作流的起点。您需要配置整个评估过程，选择要评估的模型和数据集。此外，还可以选择评估策略、计算后端等，并定义显示结果的方式。</p>
@@ -265,7 +266,7 @@ ceval                                           -          naive_average  gen   
 </code></pre>
 <p>有关 <code class="notranslate">run.py</code> 支持的所有与 HuggingFace 相关的参数，请阅读 <a href="https://opencompass.readthedocs.io/zh-cn/latest/user_guides/experimentation.html#id2" rel="nofollow">评测任务发起</a></p>
 <p>除了通过命令行配置实验外，OpenCompass 还允许用户在配置文件中编写实验的完整配置，并通过 <code class="notranslate">run.py</code> 直接运行它。配置文件是以 Python 格式组织的，并且必须包括 <code class="notranslate">datasets</code> 和 <code class="notranslate">models</code> 字段。</p>
-<p>示例测试配置在 <a href="https://github.com/open-compass/opencompass/blob/main/configs/eval_demo.py">configs/eval_demo.py</a> 中。此配置通过 <a href="../user_guides/config.md#%E7%BB%A7%E6%89%BF%E6%9C%BA%E5%88%B6">继承机制</a> 引入所需的数据集和模型配置，并以所需格式组合 <code class="notranslate">datasets</code> 和 <code class="notranslate">models</code> 字段。</p>
+<p>示例测试配置在 <a href="https://github.com/open-compass/opencompass/blob/main/configs/eval_demo.py">configs/eval_demo.py</a> 中。此配置通过 <a href="https://opencompass.readthedocs.io/zh_CN/latest/user_guides/config.html#%E7%BB%A7%E6%89%BF%E6%9C%BA%E5%88%B6">继承机制</a> 引入所需的数据集和模型配置，并以所需格式组合 <code class="notranslate">datasets</code> 和 <code class="notranslate">models</code> 字段。</p>
 <div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">from</span> <span class="pl-s1">mmengine</span>.<span class="pl-s1">config</span> <span class="pl-k">import</span> <span class="pl-s1">read_base</span>
 
 <span class="pl-k">with</span> <span class="pl-en">read_base</span>():
@@ -337,7 +338,7 @@ winograd   b6c7ed     accuracy  ppl         51.23      49.82
 ├── ...
 </code></pre>
 <p>打印评测结果的过程可被进一步定制化，用于输出一些数据集的平均分 (例如 MMLU, C-Eval 等)。</p>
-<p>关于评测结果输出的更多介绍可阅读 <a href="../user_guides/summarizer.md">结果展示</a>。</p>
+<p>关于评测结果输出的更多介绍可阅读 <a href="https://opencompass.readthedocs.io/zh_CN/latest/user_guides/summarizer.html">结果展示</a>。</p>
 <h2>更多教程</h2>
 <p>想要更多了解 OpenCompass, 可以点击下列链接学习。</p>
 <ul>
@@ -349,12 +350,12 @@ winograd   b6c7ed     accuracy  ppl         51.23      49.82
 <li>使用 OpenCompass 评测 InternLM2-Chat-7B 模型在 C-Eval 数据集上的性能</li>
 <li></li>
 </ul>
-<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/mattheliu/gitblog/assets/102272920/0d9a068a-8d04-46ee-a03b-9d42e5aa1da2"><img src="https://github.com/mattheliu/gitblog/assets/102272920/0d9a068a-8d04-46ee-a03b-9d42e5aa1da2" alt="M MO~~R5CAMMV7IOVS258" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/0d9a068a-8d04-46ee-a03b-9d42e5aa1da2"><img loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/0d9a068a-8d04-46ee-a03b-9d42e5aa1da2" alt="M MO~~R5CAMMV7IOVS258" style="max-width: 100%;"></a></p>
 <p><strong>进阶作业</strong></p>
 <ul>
 <li>使用 OpenCompass 评测 InternLM2-Chat-7B 模型使用 LMDeploy 0.2.0 部署后在 C-Eval 数据集上的性能</li>
 </ul>
-<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/mattheliu/gitblog/assets/102272920/7845bc9c-56b1-45b0-80fa-26b2b2c21306"><img width="657" alt="屏幕截图 2024-01-28 192039" src="https://github.com/mattheliu/gitblog/assets/102272920/7845bc9c-56b1-45b0-80fa-26b2b2c21306" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/7845bc9c-56b1-45b0-80fa-26b2b2c21306"><img loading="lazy" decoding="async" width="657" alt="屏幕截图 2024-01-28 192039" src="https://github.com/user-attachments/assets/7845bc9c-56b1-45b0-80fa-26b2b2c21306" style="max-width: 100%;"></a></p>
 <p>备注：<strong>由于进阶作业较难，完成基础作业之后就可以先提交作业了，在后续的大作业项目中使用这些技术将作为重要的加分点！</strong></p>
 <p><strong>整体实训营项目：</strong></p>
 <p>时间周期：即日起致课程结束</p>
@@ -373,7 +374,7 @@ winograd   b6c7ed     accuracy  ppl         51.23      49.82
 <div class="comments" id="comments"></div>
 
 </div>
-    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://mattheliu.github.io">Leonliuzx-Blog</a></div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="/blog/">Leonliuzx-Blog</a></div>
 <div id="footer2">
     <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
 </div>

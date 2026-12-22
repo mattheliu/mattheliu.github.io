@@ -4,9 +4,9 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href='/blog/primer.css' rel='stylesheet' />
     
-    <link rel="icon" href="https://github.githubassets.com/favicons/favicon.svg"><script>
+    <link rel="icon" href="/img/orbit.svg"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
@@ -97,7 +97,7 @@
 <meta property="og:url" content="https://mattheliu.github.io/post/di-yi-qi-shu-sheng-pu-yu-da-mo-xing-shi-zhan-ying--LMDeploy%20-da-mo-xing-liang-hua-bu-shu-shi-jian.html">
 <meta property="og:image" content="https://github.githubassets.com/favicons/favicon.svg">
 <title>第一期书生浦语大模型实战营-LMDeploy 大模型量化部署实践</title>
-<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+<link href="/blog/starry.css" rel="stylesheet" />
 
 
 </head>
@@ -138,10 +138,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 
 
 <body>
+    <nav aria-label="站点导航" style="display:flex;gap:1.35rem;align-items:center;font-size:15px;margin-bottom:1.5rem;min-height:40px"><a href="/blog/">← 博客</a><a href="/zh/">刘卓鑫的工作台</a></nav>
     <div id="header">
 <h1 class="postTitle">第一期书生浦语大模型实战营-LMDeploy 大模型量化部署实践</h1>
 <div class="title-right">
-    <a href="https://mattheliu.github.io" id="buttonHome" class="btn btn-invisible circle" title="首页">
+    <a href="/blog/" id="buttonHome" class="btn btn-invisible circle" title="首页">
         <svg class="octicon" width="16" height="16">
             <path id="pathHome" fill-rule="evenodd"></path>
         </svg>
@@ -163,7 +164,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
-<div class="markdown-body" id="postBody"><p><a target="_blank" rel="noopener noreferrer" href="cover.jpg"><img src="cover.jpg" alt="" style="max-width: 100%;"></a></p>
+<div class="markdown-body" id="postBody"><p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/cover.jpg"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/cover.jpg" alt="" style="max-width: 100%;"></a></p>
 <h1>LMDeploy 的量化和部署</h1>
 
 
@@ -223,13 +224,13 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 
 <h2>1 环境配置</h2>
 <p>首先我们可以使用 <code class="notranslate">vgpu-smi </code> 查看显卡资源使用情况。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="img/0.png"><img src="img/0.png" alt="" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/0.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/0.png" alt="" style="max-width: 100%;"></a></p>
 <p>大家可以使用系统给的 vscode 进行后面的开发。分别点击下图「1」和「2」的位置，就会在下方显示终端。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="img/add0.png"><img src="img/add0.png" alt="" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/add0.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/add0.png" alt="" style="max-width: 100%;"></a></p>
 <p>可以点击终端（TERMINAL）窗口右侧的「+」号创建新的终端窗口。大家可以新开一个窗口，执行下面的命令实时观察 GPU 资源的使用情况。</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate">$ watch vgpu-smi</pre></div>
 <p>结果如下图所示，该窗口会实时检测 GPU 卡的使用情况。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="img/add1.png"><img src="img/add1.png" alt="" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/add1.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/add1.png" alt="" style="max-width: 100%;"></a></p>
 <p>接下来我们切换到刚刚的终端（就是上图右边的那个「bash」，下面的「watch」就是监控的终端），创建部署和量化需要的环境。建议大家使用官方提供的环境，使用 conda 直接复制。</p>
 <p>这里 <code class="notranslate">/share/conda_envs</code> 目录下的环境是官方未大家准备好的基础环境，因为该目录是共享只读的，而我们后面需要在此基础上安装新的软件包，所以需要复制到我们自己的 conda 环境（该环境下我们是可写的）。</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate">$ conda create -n CONDA_ENV_NAME --clone /share/conda_envs/internlm-base</pre></div>
@@ -247,13 +248,13 @@ lmdeploy                 /root/.conda/envs/lmdeploy</pre></div>
 <p>然后激活环境。</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate">$ conda activate lmdeploy</pre></div>
 <p>注意，环境激活后，左边会显示当前（也就是 <code class="notranslate">lmdeploy</code>）的环境名称，如下图所示。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="img/1.png"><img src="img/1.png" alt="" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/1.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/1.png" alt="" style="max-width: 100%;"></a></p>
 <p>可以进入Python检查一下 PyTorch 和 lmdeploy 的版本。由于 PyTorch 在官方提供的环境里，我们应该可以看到版本显示，而 lmdeploy 需要我们自己安装，此处应该会提示“没有这个包”，如下图所示。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="img/2.png"><img src="img/2.png" alt="" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/2.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/2.png" alt="" style="max-width: 100%;"></a></p>
 <p>lmdeploy 没有安装，我们接下来手动安装一下，建议安装最新的稳定版。</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate">$ pip install <span class="pl-s"><span class="pl-pds">'</span>lmdeploy[all]==v0.1.0<span class="pl-pds">'</span></span></pre></div>
 <p>由于默认安装的是 runtime 依赖包，但是我们这里还需要部署和量化，所以，这里选择 <code class="notranslate">[all]</code>。然后可以再检查一下 lmdeploy 包，如下图所示。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="img/add3.png"><img src="img/add3.png" alt="" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/add3.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/add3.png" alt="" style="max-width: 100%;"></a></p>
 <p>如果遇到类似 <code class="notranslate"> ModuleNotFoundError: No module named 'packaging'</code> 这样的错误，大家可以手动先安装一下。</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate">pip install packaging</pre></div>
 <p><code class="notranslate">packaging</code> 表示缺少的包名。</p>
@@ -263,7 +264,7 @@ lmdeploy                 /root/.conda/envs/lmdeploy</pre></div>
 </ul>
 <h2>2 服务部署</h2>
 <p>这一部分主要涉及本地推理和部署。我们先看一张图。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="img/lmdeploy.drawio.png"><img src="img/lmdeploy.drawio.png" alt="" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/lmdeploy.drawio.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/lmdeploy.drawio.png" alt="" style="max-width: 100%;"></a></p>
 <p>我们把从架构上把整个服务流程分成下面几个模块。</p>
 <ul>
 <li>模型推理/服务。主要提供模型本身的推理，一般来说可以和具体业务解耦，专注模型推理本身性能的优化。可以以模块、API等多种方式提供。</li>
@@ -297,15 +298,15 @@ lmdeploy convert internlm-chat-7b /path/to/internlm-chat-7b</pre></div>
 <div class="highlight highlight-source-shell"><pre class="notranslate">lmdeploy convert internlm-chat-7b  /root/share/temp/model_repos/internlm-chat-7b/</pre></div>
 <p>执行完成后将会在当前目录生成一个 <code class="notranslate">workspace</code> 的文件夹。这里面包含的就是 TurboMind 和 Triton “模型推理”需要到的文件。</p>
 <p>目录如下图所示。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="img/4.png"><img src="img/4.png" alt="" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/4.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/4.png" alt="" style="max-width: 100%;"></a></p>
 <p><code class="notranslate">weights</code> 和 <code class="notranslate">tokenizer</code> 目录分别放的是拆分后的参数和 Tokenizer。如果我们进一步查看 <code class="notranslate">weights</code> 的目录，就会发现参数是按层和模块拆开的，如下图所示。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="img/5.png"><img src="img/5.png" alt="" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/5.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/5.png" alt="" style="max-width: 100%;"></a></p>
 <p>每一份参数第一个 0 表示“层”的索引，后面的那个0表示 Tensor 并行的索引，因为我们只有一张卡，所以被拆分成 1 份。如果有两张卡可以用来推理，则会生成0和1两份，也就是说，会把同一个参数拆成两份。比如 <code class="notranslate">layers.0.attention.w_qkv.0.weight</code> 会变成 <code class="notranslate">layers.0.attention.w_qkv.0.weight</code> 和 <code class="notranslate">layers.0.attention.w_qkv.1.weight</code>。执行 <code class="notranslate">lmdeploy convert</code> 命令时，可以通过 <code class="notranslate">--tp</code> 指定（tp 表示 tensor parallel），该参数默认值为1（也就是一张卡）。</p>
 <p><strong>关于Tensor并行</strong></p>
 <p>Tensor并行一般分为行并行或列并行，原理如下图所示。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="img/6.png"><img src="img/6.png" alt="" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/6.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/6.png" alt="" style="max-width: 100%;"></a></p>
 <p align="center">列并行</p><p>
-</p><p><a target="_blank" rel="noopener noreferrer" href="img/7.png"><img src="img/7.png" alt="" style="max-width: 100%;"></a></p>
+</p><p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/7.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/7.png" alt="" style="max-width: 100%;"></a></p>
 <p align="center">行并行</p><p>
 </p><p>简单来说，就是把一个大的张量（参数）分到多张卡上，分别计算各部分的结果，然后再同步汇总。</p>
 <h3>2.2  TurboMind 推理+命令行本地对话</h3>
@@ -316,7 +317,7 @@ lmdeploy convert internlm-chat-7b /path/to/internlm-chat-7b</pre></div>
 <div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> Turbomind + Bash Local Chat</span>
 lmdeploy chat turbomind ./workspace</pre></div>
 <p>启动后就可以和它进行对话了，如下图所示。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="img/8.png"><img src="img/8.png" alt="" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/8.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/8.png" alt="" style="max-width: 100%;"></a></p>
 <p>输入后两次回车，退出时输入<code class="notranslate">exit</code> 回车两次即可。此时，Server 就是本地跑起来的模型（TurboMind），命令行可以看作是前端。</p>
 <h3>2.3 TurboMind推理+API服务</h3>
 <p>在上面的部分我们尝试了直接用命令行启动 Client，接下来我们尝试如何运用 lmdepoy 进行服务化。</p>
@@ -329,19 +330,19 @@ lmdeploy serve api_server ./workspace \
 	--instance_num 64 \
 	--tp 1</pre></div>
 <p>上面的参数中 <code class="notranslate">server_name</code> 和 <code class="notranslate">server_port</code> 分别表示服务地址和端口，<code class="notranslate">tp</code> 参数我们之前已经提到过了，表示 Tensor 并行。还剩下一个 <code class="notranslate">instance_num</code> 参数，表示实例数，可以理解成 Batch 的大小。执行后如下图所示。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="img/11.png"><img src="img/11.png" alt="" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/11.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/11.png" alt="" style="max-width: 100%;"></a></p>
 <p>然后，我们可以新开一个窗口，执行下面的 Client 命令。如果使用官方机器，可以打开 vscode 的 Terminal，执行下面的命令。</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> ChatApiClient+ApiServer（注意是http协议，需要加http）</span>
 lmdeploy serve api_client http://localhost:23333</pre></div>
 <p>如下图所示。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="img/12.png"><img src="img/12.png" alt="" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/12.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/12.png" alt="" style="max-width: 100%;"></a></p>
 <p>当然，刚刚我们启动的是 API Server，自然也有相应的接口。可以直接打开 <code class="notranslate">http://{host}:23333</code> 查看，如下图所示。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="img/13.png"><img src="img/13.png" alt="" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/13.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/13.png" alt="" style="max-width: 100%;"></a></p>
 <blockquote>
 <p>注意，这一步由于 Server 在远程服务器上，所以本地需要做一下 ssh 转发才能直接访问（与第一部分操作一样），命令如下：</p>
 <p>ssh -CNg -L 23333:127.0.0.1:23333 <a href="mailto:root@ssh.intern-ai.org.cn">root@ssh.intern-ai.org.cn</a> -p &lt;你的ssh端口号&gt;</p>
 <p>而执行本命令需要添加本机公钥，公钥添加后等待几分钟即可生效。ssh 端口号就是下面图片里的 33087。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="img/20.png"><img src="img/20.png" alt="" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/20.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/20.png" alt="" style="max-width: 100%;"></a></p>
 </blockquote>
 <p>这里一共提供了 4 个 HTTP 的接口，任何语言都可以对其进行调用，我们以 <code class="notranslate">v1/chat/completions</code> 接口为例，简单试一下。</p>
 <p>接口请求参数如下：</p>
@@ -362,7 +363,7 @@ lmdeploy serve api_client http://localhost:23333</pre></div>
   <span class="pl-ent">"ignore_eos"</span>: <span class="pl-c1">false</span>
 }</pre></div>
 <p>请求结果如下。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="img/16.png"><img src="img/16.png" alt="" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/16.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/16.png" alt="" style="max-width: 100%;"></a></p>
 <h3>2.4 网页 Demo 演示</h3>
 <p>这一部分主要是将 Gradio 作为前端 Demo 演示。在上一节的基础上，我们不执行后面的 <code class="notranslate">api_client</code> 或 <code class="notranslate">triton_client</code>，而是执行 <code class="notranslate">gradio</code>。</p>
 <blockquote>
@@ -377,13 +378,13 @@ lmdeploy serve gradio http://0.0.0.0:23333 \
 	--server_port 6006 \
 	--restful_api True</pre></div>
 <p>结果如下图所示。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="img/17.png"><img src="img/17.png" alt="" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/17.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/17.png" alt="" style="max-width: 100%;"></a></p>
 <h4>2.4.2 TurboMind 推理作为后端</h4>
 <p>当然，Gradio 也可以直接和 TurboMind 连接，如下所示。</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> Gradio+Turbomind(local)</span>
 lmdeploy serve gradio ./workspace</pre></div>
 <p>可以直接启动 Gradio，此时没有 API Server，TurboMind 直接与 Gradio 通信。如下图所示。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="img/19.png"><img src="img/19.png" alt="" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/19.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/19.png" alt="" style="max-width: 100%;"></a></p>
 <h3>2.5 TurboMind 推理 + Python 代码集成</h3>
 <p>前面介绍的都是通过 API 或某种前端与”模型推理/服务“进行交互，lmdeploy 还支持 Python 直接与 TurboMind 进行交互，如下所示。</p>
 <div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">from</span> <span class="pl-s1">lmdeploy</span> <span class="pl-k">import</span> <span class="pl-s1">turbomind</span> <span class="pl-k">as</span> <span class="pl-s1">tm</span>
@@ -423,7 +424,7 @@ lmdeploy serve gradio ./workspace</pre></div>
 <h4>2.6.1 方案实践</h4>
 <p>必——须——有！</p>
 <p>首先说 “模型推理/服务”，推荐使用 TurboMind，使用简单，性能良好，相关的 Benchmark 对比如下。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="img/add4.png"><img src="img/add4.png" alt="" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/add4.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/add4.png" alt="" style="max-width: 100%;"></a></p>
 <p>上面的性能对比包括两个场景：</p>
 <ul>
 <li>场景一（前4张图）：固定的输入、输出 token 数（分别1和2048），测试Token输出吞吐量（output token throughput）。</li>
@@ -812,7 +813,7 @@ lmdeploy convert  internlm-chat-7b ./quant_output \
 </li>
 </ul>
 <p>简单流程如下图所示。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="img/quant.drawio.png"><img src="img/quant.drawio.png" alt="" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/quant.drawio.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/quant.drawio.png" alt="" style="max-width: 100%;"></a></p>
 <p>另外需要补充说明的是，使用哪种量化版本、开启哪些功能，除了上述流程外，<strong>还需要考虑框架、显卡的支持情况</strong>，比如有些框架可能不支持 W4A16 的推理，那即便转换好了也用不了。</p>
 <p>根据实践经验，一般情况下：</p>
 <ul>
@@ -861,7 +862,7 @@ sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin 
 <div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> helloworld</span>
 sudo docker run hello-world</pre></div>
 <p>可以看到类似下面的画面，表示运行成功。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="img/3.png"><img src="img/3.png" alt="" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/3.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/3.png" alt="" style="max-width: 100%;"></a></p>
 <h3>TritonServer推理+API服务</h3>
 <blockquote>
 <p>注意：这部分需要 Docker 服务。</p>
@@ -870,12 +871,12 @@ sudo docker run hello-world</pre></div>
 <div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> ApiServer+Triton</span>
 bash workspace/service_docker_up.sh</pre></div>
 <p>这里会启动一个 TritonServer 的容器，如下图所示。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="img/14.png"><img src="img/14.png" alt="" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/14.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/14.png" alt="" style="max-width: 100%;"></a></p>
 <p>可以再开一个窗口执行 Client 命令。</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> ChatTritonClient + TritonServer（注意是gRPC协议，不要用http）</span>
 lmdeploy serve triton_client  localhost:33337</pre></div>
 <p>结果如下图所示。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="img/15.png"><img src="img/15.png" alt="" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/15.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/15.png" alt="" style="max-width: 100%;"></a></p>
 <h3>TritonServer 服务作为后端</h3>
 <p>使用过程同 2.4.1 小节。</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> Gradio+TritonServer（注意是gRPC协议，不要用http）</span>
@@ -883,16 +884,16 @@ lmdeploy serve gradio localhost:33337 \
 	--server_name 0.0.0.0 \
 	--server_port 6006</pre></div>
 <p>结果如下图所示。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="img/18.png"><img src="img/18.png" alt="" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/18.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/lmdeploy/img/18.png" alt="" style="max-width: 100%;"></a></p>
 <h2>作业</h2>
 <p>提交方式：在各个班级对应的 GitHub Discussion 帖子中进行提交。</p>
 <p><strong>基础作业：</strong></p>
 <ul>
 <li>使用 LMDeploy 以本地对话、网页Gradio、API服务中的一种方式部署 InternLM-Chat-7B 模型，生成 300 字的小故事（需截图）<br>
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/mattheliu/gitblog/assets/102272920/1068db20-90a7-4328-80ec-f60b97afdda0"><img src="https://github.com/mattheliu/gitblog/assets/102272920/1068db20-90a7-4328-80ec-f60b97afdda0" alt="6W}$0SGYG{FYQ7)J1XJRM5H" style="max-width: 100%;"></a><br>
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/mattheliu/gitblog/assets/102272920/e4c3ce79-a68e-4c34-a20b-3582f569ba11"><img src="https://github.com/mattheliu/gitblog/assets/102272920/e4c3ce79-a68e-4c34-a20b-3582f569ba11" alt="1706170561445" style="max-width: 100%;"></a><br>
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/mattheliu/gitblog/assets/102272920/f5dc453c-ec10-48da-8edb-95de9b0e4ceb"><img src="https://github.com/mattheliu/gitblog/assets/102272920/f5dc453c-ec10-48da-8edb-95de9b0e4ceb" alt="1706170951023" style="max-width: 100%;"></a><br>
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/mattheliu/gitblog/assets/102272920/ecabe7b2-bbfc-457a-8ca7-9192fdeb3861"><img src="https://github.com/mattheliu/gitblog/assets/102272920/ecabe7b2-bbfc-457a-8ca7-9192fdeb3861" alt="FY8}_3Z 61JEVX4{JHKVRZT" style="max-width: 100%;"></a></li>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/1068db20-90a7-4328-80ec-f60b97afdda0"><img loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/1068db20-90a7-4328-80ec-f60b97afdda0" alt="6W}$0SGYG{FYQ7)J1XJRM5H" style="max-width: 100%;"></a><br>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/e4c3ce79-a68e-4c34-a20b-3582f569ba11"><img loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/e4c3ce79-a68e-4c34-a20b-3582f569ba11" alt="1706170561445" style="max-width: 100%;"></a><br>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/f5dc453c-ec10-48da-8edb-95de9b0e4ceb"><img loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/f5dc453c-ec10-48da-8edb-95de9b0e4ceb" alt="1706170951023" style="max-width: 100%;"></a><br>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/ecabe7b2-bbfc-457a-8ca7-9192fdeb3861"><img loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/ecabe7b2-bbfc-457a-8ca7-9192fdeb3861" alt="FY8}_3Z 61JEVX4{JHKVRZT" style="max-width: 100%;"></a></li>
 </ul>
 <p><strong>进阶作业（可选做）</strong></p>
 <ul>
@@ -923,7 +924,7 @@ lmdeploy serve gradio localhost:33337 \
 <div class="comments" id="comments"></div>
 
 </div>
-    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://mattheliu.github.io">Leonliuzx-Blog</a></div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="/blog/">Leonliuzx-Blog</a></div>
 <div id="footer2">
     <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
 </div>

@@ -4,36 +4,36 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href='/blog/primer.css' rel='stylesheet' />
     
-    <link rel="icon" href="https://github.githubassets.com/favicons/favicon.svg"><script>
+    <link rel="icon" href="/img/orbit.svg"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
 <meta name="description" content="## 1 环境配置
 
-### [](https://github.com/InternLM/tutorial/blob/main/langchain/readme.md#11-internlm-%E6%A8%A1%E5%9E%8B%E9%83%A8%E7%BD%B2)1.1 InternLM 模型部署
+### [](https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/readme.md#11-internlm-%E6%A8%A1%E5%9E%8B%E9%83%A8%E7%BD%B2)1.1 InternLM 模型部署
 
 在 [InternStudio](https://studio.intern-ai.org.cn/) 平台中选择 A100(1/4) 的配置，如下图所示镜像选择 `Cuda11.7-conda`，如下图所示：
 
-[![Alt text](https://github.com/InternLM/tutorial/raw/main/langchain/figures/image.png)](https://github.com/InternLM/tutorial/blob/main/langchain/figures/image.png)
+[![Alt text](https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/figures/image.png)](https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/figures/image.png)
 
 接下来打开刚刚租用服务器的 `进入开发机`，并且打开其中的终端开始环境配置、模型下载和运行 `demo`。">
 <meta property="og:title" content="第一期书生浦语大模型实战营-基于 InternLM 和 LangChain 搭建你的知识库">
 <meta property="og:description" content="## 1 环境配置
 
-### [](https://github.com/InternLM/tutorial/blob/main/langchain/readme.md#11-internlm-%E6%A8%A1%E5%9E%8B%E9%83%A8%E7%BD%B2)1.1 InternLM 模型部署
+### [](https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/readme.md#11-internlm-%E6%A8%A1%E5%9E%8B%E9%83%A8%E7%BD%B2)1.1 InternLM 模型部署
 
 在 [InternStudio](https://studio.intern-ai.org.cn/) 平台中选择 A100(1/4) 的配置，如下图所示镜像选择 `Cuda11.7-conda`，如下图所示：
 
-[![Alt text](https://github.com/InternLM/tutorial/raw/main/langchain/figures/image.png)](https://github.com/InternLM/tutorial/blob/main/langchain/figures/image.png)
+[![Alt text](https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/figures/image.png)](https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/figures/image.png)
 
 接下来打开刚刚租用服务器的 `进入开发机`，并且打开其中的终端开始环境配置、模型下载和运行 `demo`。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://mattheliu.github.io/post/di-yi-qi-shu-sheng-pu-yu-da-mo-xing-shi-zhan-ying---ji-yu-%20InternLM%20-he-%20LangChain%20-da-jian-ni-de-zhi-shi-ku.html">
 <meta property="og:image" content="https://github.githubassets.com/favicons/favicon.svg">
 <title>第一期书生浦语大模型实战营-基于 InternLM 和 LangChain 搭建你的知识库</title>
-<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+<link href="/blog/starry.css" rel="stylesheet" />
 
 
 </head>
@@ -74,10 +74,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 
 
 <body>
+    <nav aria-label="站点导航" style="display:flex;gap:1.35rem;align-items:center;font-size:15px;margin-bottom:1.5rem;min-height:40px"><a href="/blog/">← 博客</a><a href="/zh/">刘卓鑫的工作台</a></nav>
     <div id="header">
 <h1 class="postTitle">第一期书生浦语大模型实战营-基于 InternLM 和 LangChain 搭建你的知识库</h1>
 <div class="title-right">
-    <a href="https://mattheliu.github.io" id="buttonHome" class="btn btn-invisible circle" title="首页">
+    <a href="/blog/" id="buttonHome" class="btn btn-invisible circle" title="首页">
         <svg class="octicon" width="16" height="16">
             <path id="pathHome" fill-rule="evenodd"></path>
         </svg>
@@ -100,13 +101,13 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
     <div id="content">
 <div class="markdown-body" id="postBody"><h2>1 环境配置</h2>
-<h3><a href="https://github.com/InternLM/tutorial/blob/main/langchain/readme.md#11-internlm-%E6%A8%A1%E5%9E%8B%E9%83%A8%E7%BD%B2"></a>1.1 InternLM 模型部署</h3>
+<h3><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/readme.md#11-internlm-%E6%A8%A1%E5%9E%8B%E9%83%A8%E7%BD%B2"></a>1.1 InternLM 模型部署</h3>
 <p>在 <a href="https://studio.intern-ai.org.cn/" rel="nofollow">InternStudio</a> 平台中选择 A100(1/4) 的配置，如下图所示镜像选择 <code class="notranslate">Cuda11.7-conda</code>，如下图所示：</p>
-<p><a href="https://github.com/InternLM/tutorial/blob/main/langchain/figures/image.png"><img src="https://github.com/InternLM/tutorial/raw/main/langchain/figures/image.png" alt="Alt text" style="max-width: 100%;"></a></p>
+<p><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/figures/image.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/figures/image.png" alt="Alt text" style="max-width: 100%;"></a></p>
 <p>接下来打开刚刚租用服务器的 <code class="notranslate">进入开发机</code>，并且打开其中的终端开始环境配置、模型下载和运行 <code class="notranslate">demo</code>。</p>
-<p><a href="https://github.com/InternLM/tutorial/blob/main/langchain/figures/image-1.png"><img src="https://github.com/InternLM/tutorial/raw/main/langchain/figures/image-1.png" alt="Alt text" style="max-width: 100%;"></a></p>
+<p><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/figures/image-1.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/figures/image-1.png" alt="Alt text" style="max-width: 100%;"></a></p>
 <p>进入开发机后，在页面的左上角可以切换 <code class="notranslate">JupyterLab</code>、<code class="notranslate">终端</code> 和 <code class="notranslate">VScode</code>，并在终端输入 <code class="notranslate">bash</code> 命令，进入 <code class="notranslate">conda</code> 环境。如下图所示：</p>
-<p><a href="https://github.com/InternLM/tutorial/blob/main/langchain/figures/image-11.png"><img src="https://github.com/InternLM/tutorial/raw/main/langchain/figures/image-11.png" alt="Alt text" style="max-width: 100%;"></a></p>
+<p><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/figures/image-11.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/figures/image-11.png" alt="Alt text" style="max-width: 100%;"></a></p>
 <p>进入 <code class="notranslate">conda</code> 环境之后，使用以下命令从本地一个已有的 <code class="notranslate">pytorch 2.0.1</code> 的环境</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate">bash
 /root/share/install_conda_env_internlm_base.sh InternLM</pre></div>
@@ -121,8 +122,8 @@ pip install transformers==4.35.2
 pip install streamlit==1.24.0
 pip install sentencepiece==0.1.99
 pip install accelerate==0.24.1</pre></div>
-<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/mattheliu/gitblog/assets/102272920/498e1564-9289-45a2-8194-6405403f7af4"><img src="https://github.com/mattheliu/gitblog/assets/102272920/498e1564-9289-45a2-8194-6405403f7af4" alt="Pasted image 20240109101032" style="max-width: 100%;"></a></p>
-<h3><a href="https://github.com/InternLM/tutorial/blob/main/langchain/readme.md#12-%E6%A8%A1%E5%9E%8B%E4%B8%8B%E8%BD%BD"></a>1.2 模型下载</h3>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/498e1564-9289-45a2-8194-6405403f7af4"><img loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/498e1564-9289-45a2-8194-6405403f7af4" alt="Pasted image 20240109101032" style="max-width: 100%;"></a></p>
+<h3><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/readme.md#12-%E6%A8%A1%E5%9E%8B%E4%B8%8B%E8%BD%BD"></a>1.2 模型下载</h3>
 <p>在本地的 <code class="notranslate">/root/share/temp/model_repos/internlm-chat-7b</code> 目录下已存储有所需的模型文件参数，可以直接拷贝到个人目录的模型保存地址：</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate">mkdir -p /root/data/model/Shanghai_AI_Laboratory
 cp -r /root/share/temp/model_repos/internlm-chat-7b /root/data/model/Shanghai_AI_Laboratory/internlm-chat-7b</pre></div>
@@ -135,9 +136,9 @@ cp -r /root/share/temp/model_repos/internlm-chat-7b /root/data/model/Shanghai_AI
 <blockquote>
 <p>注意：使用 <code class="notranslate">pwd</code> 命令可以查看当前的路径，<code class="notranslate">JupyterLab</code> 左侧目录栏显示为 <code class="notranslate">/root/</code> 下的路径。</p>
 </blockquote>
-<p><a href="https://github.com/InternLM/tutorial/blob/main/langchain/figures/image-2.png"><img src="https://github.com/InternLM/tutorial/raw/main/langchain/figures/image-2.png" alt="image" style="max-width: 100%;"></a><br>
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/mattheliu/gitblog/assets/102272920/4dafc1ed-3363-40a7-b571-f8c07502b70c"><img src="https://github.com/mattheliu/gitblog/assets/102272920/4dafc1ed-3363-40a7-b571-f8c07502b70c" alt="Pasted image 20240109101515" style="max-width: 100%;"></a></p>
-<h3><a href="https://github.com/InternLM/tutorial/blob/main/langchain/readme.md#13-langchain-%E7%9B%B8%E5%85%B3%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE"></a>1.3 LangChain 相关环境配置</h3>
+<p><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/figures/image-2.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/figures/image-2.png" alt="image" style="max-width: 100%;"></a><br>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/4dafc1ed-3363-40a7-b571-f8c07502b70c"><img loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/4dafc1ed-3363-40a7-b571-f8c07502b70c" alt="Pasted image 20240109101515" style="max-width: 100%;"></a></p>
+<h3><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/readme.md#13-langchain-%E7%9B%B8%E5%85%B3%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE"></a>1.3 LangChain 相关环境配置</h3>
 <p>在已完成 InternLM 的部署基础上，还需要安装以下依赖包：</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate">pip install langchain==0.0.292
 pip install gradio==4.4.0
@@ -169,8 +170,8 @@ pip install markdown==3.3.7</pre></div>
 <p>然后，在 <code class="notranslate">\root\data</code> 目录下执行该脚本即可自动开始下载：</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate">python download_hf.py</pre></div>
 <p>更多关于镜像使用可以移步至 <a href="https://hf-mirror.com/" rel="nofollow">HF Mirror</a> 查看。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/mattheliu/gitblog/assets/102272920/ca87c497-7a29-4276-9106-50f077422176"><img src="https://github.com/mattheliu/gitblog/assets/102272920/ca87c497-7a29-4276-9106-50f077422176" alt="Pasted image 20240109102759" style="max-width: 100%;"></a></p>
-<h3><a href="https://github.com/InternLM/tutorial/blob/main/langchain/readme.md#14-%E4%B8%8B%E8%BD%BD-nltk-%E7%9B%B8%E5%85%B3%E8%B5%84%E6%BA%90"></a>1.4 下载 NLTK 相关资源</h3>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/ca87c497-7a29-4276-9106-50f077422176"><img loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/ca87c497-7a29-4276-9106-50f077422176" alt="Pasted image 20240109102759" style="max-width: 100%;"></a></p>
+<h3><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/readme.md#14-%E4%B8%8B%E8%BD%BD-nltk-%E7%9B%B8%E5%85%B3%E8%B5%84%E6%BA%90"></a>1.4 下载 NLTK 相关资源</h3>
 <p>我们在使用开源词向量模型构建开源词向量的时候，需要用到第三方库 <code class="notranslate">nltk</code> 的一些资源。正常情况下，其会自动从互联网上下载，但可能由于网络原因会导致下载中断，此处我们可以从国内仓库镜像地址下载相关资源，保存到服务器上。</p>
 <p>我们用以下命令下载 nltk 资源并解压到服务器上：</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c1">cd</span> /root
@@ -182,7 +183,7 @@ unzip punkt.zip
 <span class="pl-c1">cd</span> ../taggers
 unzip averaged_perceptron_tagger.zip</pre></div>
 <p>之后使用时服务器即会自动使用已有资源，无需再次下载。</p>
-<h3><a href="https://github.com/InternLM/tutorial/blob/main/langchain/readme.md#15-%E4%B8%8B%E8%BD%BD%E6%9C%AC%E9%A1%B9%E7%9B%AE%E4%BB%A3%E7%A0%81"></a>1.5 下载本项目代码</h3>
+<h3><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/readme.md#15-%E4%B8%8B%E8%BD%BD%E6%9C%AC%E9%A1%B9%E7%9B%AE%E4%BB%A3%E7%A0%81"></a>1.5 下载本项目代码</h3>
 <p>我们在仓库中同步提供了所有脚本，可以查看该教程文件的同级目录的 <code class="notranslate">demo</code> 文件夹。</p>
 <p>建议通过以下目录将仓库 clone 到本地，可以直接在本地运行相关代码：</p>
 <pre class="notranslate"><code class="notranslate">cd /root/data
@@ -190,8 +191,8 @@ git clone https://github.com/InternLM/tutorial
 </code></pre>
 <p>![[Pasted image 20240109102740.png]]<br>
 通过上述命令，可以将本仓库 clone 到本地 <code class="notranslate">root/data/tutorial</code> 目录下，在之后的过程中可以对照仓库中的脚本来完成自己的代码，也可以直接使用仓库中的脚本。</p>
-<h2><a href="https://github.com/InternLM/tutorial/blob/main/langchain/readme.md#2-%E7%9F%A5%E8%AF%86%E5%BA%93%E6%90%AD%E5%BB%BA"></a>2 知识库搭建</h2>
-<h3><a href="https://github.com/InternLM/tutorial/blob/main/langchain/readme.md#21-%E6%95%B0%E6%8D%AE%E6%94%B6%E9%9B%86"></a>2.1 数据收集</h3>
+<h2><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/readme.md#2-%E7%9F%A5%E8%AF%86%E5%BA%93%E6%90%AD%E5%BB%BA"></a>2 知识库搭建</h2>
+<h3><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/readme.md#21-%E6%95%B0%E6%8D%AE%E6%94%B6%E9%9B%86"></a>2.1 数据收集</h3>
 <p>我们选择由上海人工智能实验室开源的一系列大模型工具开源仓库作为语料库来源，包括：</p>
 <ul>
 <li><a href="https://gitee.com/open-compass/opencompass" rel="nofollow">OpenCompass</a>：面向大模型评测的一站式平台</li>
@@ -211,7 +212,7 @@ git clone https://gitee.com/InternLM/xtuner.git
 git clone https://gitee.com/InternLM/InternLM-XComposer.git
 git clone https://gitee.com/InternLM/lagent.git
 git clone https://gitee.com/InternLM/InternLM.git</pre></div>
-<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/mattheliu/gitblog/assets/102272920/804a72e3-4f55-41a7-9667-1809bee27441"><img src="https://github.com/mattheliu/gitblog/assets/102272920/804a72e3-4f55-41a7-9667-1809bee27441" alt="Pasted image 20240109103626" style="max-width: 100%;"></a><br>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/804a72e3-4f55-41a7-9667-1809bee27441"><img loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/804a72e3-4f55-41a7-9667-1809bee27441" alt="Pasted image 20240109103626" style="max-width: 100%;"></a><br>
 接着，为语料处理方便，我们将选用上述仓库中所有的 markdown、txt 文件作为示例语料库。注意，也可以选用其中的代码文件加入到知识库中，但需要针对代码文件格式进行额外处理（因为代码文件对逻辑联系要求较高，且规范性较强，在分割时最好基于代码模块进行分割再加入向量数据库）。</p>
 <p>我们首先将上述仓库中所有满足条件的文件路径找出来，我们定义一个函数，该函数将递归指定文件夹路径，返回其中所有满足条件（即后缀名为 .md 或者 .txt 的文件）的文件路径：</p>
 <div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">import</span> <span class="pl-s1">os</span> 
@@ -228,7 +229,7 @@ git clone https://gitee.com/InternLM/InternLM.git</pre></div>
             <span class="pl-k">elif</span> <span class="pl-s1">filename</span>.<span class="pl-en">endswith</span>(<span class="pl-s">".txt"</span>):
                 <span class="pl-s1">file_list</span>.<span class="pl-en">append</span>(<span class="pl-s1">os</span>.<span class="pl-s1">path</span>.<span class="pl-en">join</span>(<span class="pl-s1">filepath</span>, <span class="pl-s1">filename</span>))
     <span class="pl-k">return</span> <span class="pl-s1">file_list</span></pre></div>
-<h3><a href="https://github.com/InternLM/tutorial/blob/main/langchain/readme.md#22-%E5%8A%A0%E8%BD%BD%E6%95%B0%E6%8D%AE"></a>2.2 加载数据</h3>
+<h3><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/readme.md#22-%E5%8A%A0%E8%BD%BD%E6%95%B0%E6%8D%AE"></a>2.2 加载数据</h3>
 <p>得到所有目标文件路径之后，我们可以使用 LangChain 提供的 FileLoader 对象来加载目标文件，得到由目标文件解析出的纯文本内容。由于不同类型的文件需要对应不同的 FileLoader，我们判断目标文件类型，并针对性调用对应类型的 FileLoader，同时，调用 FileLoader 对象的 load 方法来得到加载之后的纯文本对象：</p>
 <div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">from</span> <span class="pl-s1">tqdm</span> <span class="pl-k">import</span> <span class="pl-s1">tqdm</span>
 <span class="pl-k">from</span> <span class="pl-s1">langchain</span>.<span class="pl-s1">document_loaders</span> <span class="pl-k">import</span> <span class="pl-v">UnstructuredFileLoader</span>
@@ -253,7 +254,7 @@ git clone https://gitee.com/InternLM/InternLM.git</pre></div>
         <span class="pl-s1">docs</span>.<span class="pl-en">extend</span>(<span class="pl-s1">loader</span>.<span class="pl-en">load</span>())
     <span class="pl-k">return</span> <span class="pl-s1">docs</span></pre></div>
 <p>使用上文函数，我们得到的 <code class="notranslate">docs</code> 为一个纯文本对象对应的列表。</p>
-<h3><a href="https://github.com/InternLM/tutorial/blob/main/langchain/readme.md#23-%E6%9E%84%E5%BB%BA%E5%90%91%E9%87%8F%E6%95%B0%E6%8D%AE%E5%BA%93"></a>2.3 构建向量数据库</h3>
+<h3><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/readme.md#23-%E6%9E%84%E5%BB%BA%E5%90%91%E9%87%8F%E6%95%B0%E6%8D%AE%E5%BA%93"></a>2.3 构建向量数据库</h3>
 <p>得到该列表之后，我们就可以将它引入到 LangChain 框架中构建向量数据库。由纯文本对象构建向量数据库，我们需要先对文本进行分块，接着对文本块进行向量化。</p>
 <p>LangChain 提供了多种文本分块工具，此处我们使用字符串递归分割器，并选择分块大小为 500，块重叠长度为 150（由于篇幅限制，此处没有展示切割效果，学习者可以自行尝试一下，想要深入学习 LangChain 文本分块可以参考教程 <a href="https://github.com/datawhalechina/prompt-engineering-for-developers/blob/9dbcb48416eb8af9ff9447388838521dc0f9acb0/content/LangChain%20Chat%20with%20Your%20Data/1.%E7%AE%80%E4%BB%8B%20Introduction.md">《LangChain - Chat With Your Data》</a>：</p>
 <div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">from</span> <span class="pl-s1">langchain</span>.<span class="pl-s1">text_splitter</span> <span class="pl-k">import</span> <span class="pl-v">RecursiveCharacterTextSplitter</span>
@@ -278,7 +279,7 @@ git clone https://gitee.com/InternLM/InternLM.git</pre></div>
 )
 <span class="pl-c"># 将加载的向量数据库持久化到磁盘上</span>
 <span class="pl-s1">vectordb</span>.<span class="pl-en">persist</span>()</pre></div>
-<h3><a href="https://github.com/InternLM/tutorial/blob/main/langchain/readme.md#24-%E6%95%B4%E4%BD%93%E8%84%9A%E6%9C%AC"></a>2.4 整体脚本</h3>
+<h3><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/readme.md#24-%E6%95%B4%E4%BD%93%E8%84%9A%E6%9C%AC"></a>2.4 整体脚本</h3>
 <p>将上述代码整合在一起为知识库搭建的脚本：</p>
 <div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-c"># 首先导入所需第三方库</span>
 <span class="pl-k">from</span> <span class="pl-s1">langchain</span>.<span class="pl-s1">document_loaders</span> <span class="pl-k">import</span> <span class="pl-v">UnstructuredFileLoader</span>
@@ -359,8 +360,8 @@ git clone https://gitee.com/InternLM/InternLM.git</pre></div>
 <span class="pl-c"># 将加载的向量数据库持久化到磁盘上</span>
 <span class="pl-s1">vectordb</span>.<span class="pl-en">persist</span>()</pre></div>
 <p>可以在 <code class="notranslate">/root/data</code> 下新建一个 <code class="notranslate">demo</code>目录，将该脚本和后续脚本均放在该目录下运行。运行上述脚本，即可在本地构建已持久化的向量数据库，后续直接导入该数据库即可，无需重复构建。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/mattheliu/gitblog/assets/102272920/6b24d259-0132-4c82-8347-79695fce40a7"><img src="https://github.com/mattheliu/gitblog/assets/102272920/6b24d259-0132-4c82-8347-79695fce40a7" alt="Pasted image 20240109134346" style="max-width: 100%;"></a></p>
-<h2><a href="https://github.com/InternLM/tutorial/blob/main/langchain/readme.md#3-internlm-%E6%8E%A5%E5%85%A5-langchain"></a>3 InternLM 接入 LangChain</h2>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/6b24d259-0132-4c82-8347-79695fce40a7"><img loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/6b24d259-0132-4c82-8347-79695fce40a7" alt="Pasted image 20240109134346" style="max-width: 100%;"></a></p>
+<h2><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/readme.md#3-internlm-%E6%8E%A5%E5%85%A5-langchain"></a>3 InternLM 接入 LangChain</h2>
 <p>为便捷构建 LLM 应用，我们需要基于本地部署的 InternLM，继承 LangChain 的 LLM 类自定义一个 InternLM LLM 子类，从而实现将 InternLM 接入到 LangChain 框架中。完成 LangChain 的自定义 LLM 子类之后，可以以完全一致的方式调用 LangChain 的接口，而无需考虑底层模型调用的不一致。</p>
 <p>基于本地部署的 InternLM 自定义 LLM 类并不复杂，我们只需从 LangChain.llms.base.LLM 类继承一个子类，并重写构造函数与 <code class="notranslate">_call</code> 函数即可：</p>
 <div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">from</span> <span class="pl-s1">langchain</span>.<span class="pl-s1">llms</span>.<span class="pl-s1">base</span> <span class="pl-k">import</span> <span class="pl-v">LLM</span>
@@ -402,9 +403,9 @@ git clone https://gitee.com/InternLM/InternLM.git</pre></div>
         <span class="pl-k">return</span> <span class="pl-s">"InternLM"</span></pre></div>
 <p>在上述类定义中，我们分别重写了构造函数和 <code class="notranslate">_call</code> 函数：对于构造函数，我们在对象实例化的一开始加载本地部署的 InternLM 模型，从而避免每一次调用都需要重新加载模型带来的时间过长；<code class="notranslate">_call</code> 函数是 LLM 类的核心函数，LangChain 会调用该函数来调用 LLM，在该函数中，我们调用已实例化模型的 chat 方法，从而实现对模型的调用并返回调用结果。</p>
 <p>在整体项目中，我们将上述代码封装为 LLM.py，后续将直接从该文件中引入自定义的 LLM 类。</p>
-<h2><a href="https://github.com/InternLM/tutorial/blob/main/langchain/readme.md#4-%E6%9E%84%E5%BB%BA%E6%A3%80%E7%B4%A2%E9%97%AE%E7%AD%94%E9%93%BE"></a>4 构建检索问答链</h2>
+<h2><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/readme.md#4-%E6%9E%84%E5%BB%BA%E6%A3%80%E7%B4%A2%E9%97%AE%E7%AD%94%E9%93%BE"></a>4 构建检索问答链</h2>
 <p>LangChain 通过提供检索问答链对象来实现对于 RAG 全流程的封装。所谓检索问答链，即通过一个对象完成检索增强问答（即RAG）的全流程，针对 RAG 的更多概念，我们会在视频内容中讲解，也欢迎读者查阅该教程来进一步了解：<a href="https://github.com/datawhalechina/llm-universe/tree/main">《LLM Universe》</a>。我们可以调用一个 LangChain 提供的 <code class="notranslate">RetrievalQA</code> 对象，通过初始化时填入已构建的数据库和自定义 LLM 作为参数，来简便地完成检索增强问答的全流程，LangChain 会自动完成基于用户提问进行检索、获取相关文档、拼接为合适的 Prompt 并交给 LLM 问答的全部流程。</p>
-<h3><a href="https://github.com/InternLM/tutorial/blob/main/langchain/readme.md#41-%E5%8A%A0%E8%BD%BD%E5%90%91%E9%87%8F%E6%95%B0%E6%8D%AE%E5%BA%93"></a>4.1 加载向量数据库</h3>
+<h3><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/readme.md#41-%E5%8A%A0%E8%BD%BD%E5%90%91%E9%87%8F%E6%95%B0%E6%8D%AE%E5%BA%93"></a>4.1 加载向量数据库</h3>
 <p>首先我们需要将上文构建的向量数据库导入进来，我们可以直接通过 Chroma 以及上文定义的词向量模型来加载已构建的数据库：</p>
 <div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">from</span> <span class="pl-s1">langchain</span>.<span class="pl-s1">vectorstores</span> <span class="pl-k">import</span> <span class="pl-v">Chroma</span>
 <span class="pl-k">from</span> <span class="pl-s1">langchain</span>.<span class="pl-s1">embeddings</span>.<span class="pl-s1">huggingface</span> <span class="pl-k">import</span> <span class="pl-v">HuggingFaceEmbeddings</span>
@@ -422,7 +423,7 @@ git clone https://gitee.com/InternLM/InternLM.git</pre></div>
     <span class="pl-s1">embedding_function</span><span class="pl-c1">=</span><span class="pl-s1">embeddings</span>
 )</pre></div>
 <p>上述代码得到的 <code class="notranslate">vectordb</code> 对象即为我们已构建的向量数据库对象，该对象可以针对用户的 <code class="notranslate">query</code> 进行语义向量检索，得到与用户提问相关的知识片段。</p>
-<h3><a href="https://github.com/InternLM/tutorial/blob/main/langchain/readme.md#42-%E5%AE%9E%E4%BE%8B%E5%8C%96%E8%87%AA%E5%AE%9A%E4%B9%89-llm-%E4%B8%8E-prompt-template"></a>4.2 实例化自定义 LLM 与 Prompt Template</h3>
+<h3><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/readme.md#42-%E5%AE%9E%E4%BE%8B%E5%8C%96%E8%87%AA%E5%AE%9A%E4%B9%89-llm-%E4%B8%8E-prompt-template"></a>4.2 实例化自定义 LLM 与 Prompt Template</h3>
 <p>接着，我们实例化一个基于 InternLM 自定义的 LLM 对象：</p>
 <div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">from</span> <span class="pl-v">LLM</span> <span class="pl-k">import</span> <span class="pl-v">InternLM_LLM</span>
 <span class="pl-s1">llm</span> <span class="pl-c1">=</span> <span class="pl-v">InternLM_LLM</span>(<span class="pl-s1">model_path</span> <span class="pl-c1">=</span> <span class="pl-s">"/root/data/model/Shanghai_AI_Laboratory/internlm-chat-7b"</span>)
@@ -442,7 +443,7 @@ git clone https://gitee.com/InternLM/InternLM.git</pre></div>
 
 <span class="pl-c"># 调用 LangChain 的方法来实例化一个 Template 对象，该对象包含了 context 和 question 两个变量，在实际调用时，这两个变量会被检索到的文档片段和用户提问填充</span>
 <span class="pl-v">QA_CHAIN_PROMPT</span> <span class="pl-c1">=</span> <span class="pl-v">PromptTemplate</span>(<span class="pl-s1">input_variables</span><span class="pl-c1">=</span>[<span class="pl-s">"context"</span>,<span class="pl-s">"question"</span>],<span class="pl-s1">template</span><span class="pl-c1">=</span><span class="pl-s1">template</span>)</pre></div>
-<h3><a href="https://github.com/InternLM/tutorial/blob/main/langchain/readme.md#43-%E6%9E%84%E5%BB%BA%E6%A3%80%E7%B4%A2%E9%97%AE%E7%AD%94%E9%93%BE"></a>4.3 构建检索问答链</h3>
+<h3><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/readme.md#43-%E6%9E%84%E5%BB%BA%E6%A3%80%E7%B4%A2%E9%97%AE%E7%AD%94%E9%93%BE"></a>4.3 构建检索问答链</h3>
 <p>最后，可以调用 LangChain 提供的检索问答链构造函数，基于我们的自定义 LLM、Prompt Template 和向量知识库来构建一个基于 InternLM 的检索问答链：</p>
 <div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">from</span> <span class="pl-s1">langchain</span>.<span class="pl-s1">chains</span> <span class="pl-k">import</span> <span class="pl-v">RetrievalQA</span>
 
@@ -458,7 +459,7 @@ git clone https://gitee.com/InternLM/InternLM.git</pre></div>
 <span class="pl-s1">result_2</span> <span class="pl-c1">=</span> <span class="pl-en">llm</span>(<span class="pl-s1">question</span>)
 <span class="pl-en">print</span>(<span class="pl-s">"大模型回答 question 的结果："</span>)
 <span class="pl-en">print</span>(<span class="pl-s1">result_2</span>)</pre></div>
-<h2><a href="https://github.com/InternLM/tutorial/blob/main/langchain/readme.md#5-%E9%83%A8%E7%BD%B2-web-demo"></a>5 部署 Web Demo</h2>
+<h2><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/readme.md#5-%E9%83%A8%E7%BD%B2-web-demo"></a>5 部署 Web Demo</h2>
 <p>在完成上述核心功能后，我们可以基于 Gradio 框架将其部署到 Web 网页，从而搭建一个小型 Demo，便于测试与使用。</p>
 <p>我们首先将上文的代码内容封装为一个返回构建的检索问答链对象的函数，并在启动 Gradio 的第一时间调用该函数得到检索问答链对象，后续直接使用该对象进行问答对话，从而避免重复加载模型：</p>
 <div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">from</span> <span class="pl-s1">langchain</span>.<span class="pl-s1">vectorstores</span> <span class="pl-k">import</span> <span class="pl-v">Chroma</span>
@@ -562,16 +563,16 @@ git clone https://gitee.com/InternLM/InternLM.git</pre></div>
 <span class="pl-c"># 直接启动</span>
 <span class="pl-s1">demo</span>.<span class="pl-en">launch</span>()</pre></div>
 <p>通过将上述代码封装为 run_gradio.py 脚本，直接通过 python 命令运行，即可在本地启动知识库助手的 Web Demo，默认会在 7860 端口运行，接下来将服务器端口映射到本地端口即可访问:</p>
-<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/mattheliu/gitblog/assets/102272920/e5eb56cf-ee32-4051-b57d-dd3dfe341d6c"><img src="https://github.com/mattheliu/gitblog/assets/102272920/e5eb56cf-ee32-4051-b57d-dd3dfe341d6c" alt="Pasted image 20240109141353" style="max-width: 100%;"></a><br>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/e5eb56cf-ee32-4051-b57d-dd3dfe341d6c"><img loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/e5eb56cf-ee32-4051-b57d-dd3dfe341d6c" alt="Pasted image 20240109141353" style="max-width: 100%;"></a><br>
 [![](![[Pasted image 20240109141319.png]]<br>
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/mattheliu/gitblog/assets/102272920/83302106-64aa-49b8-965c-7bf80ce394d5"><img src="https://github.com/mattheliu/gitblog/assets/102272920/83302106-64aa-49b8-965c-7bf80ce394d5" alt="Pasted image 20240109141319" style="max-width: 100%;"></a></p>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/83302106-64aa-49b8-965c-7bf80ce394d5"><img loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/83302106-64aa-49b8-965c-7bf80ce394d5" alt="Pasted image 20240109141319" style="max-width: 100%;"></a></p>
 <p>此处我们简要介绍如何将服务器端口映射到本地端口：</p>
 <p>首先我们需要配置一下本地的 <code class="notranslate">SSH Key</code> ，我们这里以<code class="notranslate">Windows</code>为例。</p>
 <ol>
 <li>在本地机器上打开<code class="notranslate">Power Shell</code>终端。在终端中，运行以下命令来生成SSH密钥对：（如下图所示）</li>
 </ol>
 <div class="highlight highlight-source-shell"><pre class="notranslate">ssh-keygen -t rsa</pre></div>
-<p><a href="https://github.com/InternLM/tutorial/blob/main/langchain/figures/image-51.png"><img src="https://github.com/InternLM/tutorial/raw/main/langchain/figures/image-51.png" alt="Alt text" style="max-width: 100%;"></a></p>
+<p><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/figures/image-51.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/figures/image-51.png" alt="Alt text" style="max-width: 100%;"></a></p>
 <ol start="2">
 <li>
 <p>您将被提示选择密钥文件的保存位置，默认情况下是在 <code class="notranslate">~/.ssh/</code> 目录中。按Enter键接受默认值或输入自定义路径。</p>
@@ -584,26 +585,26 @@ git clone https://gitee.com/InternLM/InternLM.git</pre></div>
 <p><code class="notranslate">~</code> 是用户主目录的简写，<code class="notranslate">.ssh</code> 是SSH配置文件的默认存储目录，<code class="notranslate">id_rsa.pub</code> 是SSH公钥文件的默认名称。所以，<code class="notranslate">cat ~\.ssh\id_rsa.pub</code> 的意思是查看用户主目录下的 <code class="notranslate">.ssh</code> 目录中的 id_rsa.pub 文件的内容。</p>
 </blockquote>
 <div class="highlight highlight-source-shell"><pre class="notranslate">cat <span class="pl-k">~</span><span class="pl-cce">\.</span>ssh<span class="pl-cce">\i</span>d_rsa.pub</pre></div>
-<p><a href="https://github.com/InternLM/tutorial/blob/main/langchain/figures/image-52.png"><img src="https://github.com/InternLM/tutorial/raw/main/langchain/figures/image-52.png" alt="Alt text" style="max-width: 100%;"></a></p>
+<p><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/figures/image-52.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/figures/image-52.png" alt="Alt text" style="max-width: 100%;"></a></p>
 <ol start="4">
 <li>将公钥复制到剪贴板中，然后回到 <code class="notranslate">InternStudio</code> 控制台，点击配置SSH Key。如下图所示：</li>
 </ol>
-<p><a href="https://github.com/InternLM/tutorial/blob/main/langchain/figures/image-53.png"><img src="https://github.com/InternLM/tutorial/raw/main/langchain/figures/image-53.png" alt="Alt text" style="max-width: 100%;"></a></p>
+<p><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/figures/image-53.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/figures/image-53.png" alt="Alt text" style="max-width: 100%;"></a></p>
 <ol start="5">
 <li>将刚刚复制的公钥添加进入即可。</li>
 </ol>
-<p><a href="https://github.com/InternLM/tutorial/blob/main/langchain/figures/image-54.png"><img src="https://github.com/InternLM/tutorial/raw/main/langchain/figures/image-54.png" alt="Alt text" style="max-width: 100%;"></a></p>
+<p><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/figures/image-54.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/figures/image-54.png" alt="Alt text" style="max-width: 100%;"></a></p>
 <ol start="6">
 <li>在本地终端输入以下指令.7860是在服务器中打开的端口，而33090是根据开发机的端口进行更改。如下图所示：</li>
 </ol>
 <div class="highlight highlight-source-shell"><pre class="notranslate">ssh -CNg -L 7860:127.0.0.1:7860 root@ssh.intern-ai.org.cn -p 33090</pre></div>
-<p><a href="https://github.com/InternLM/tutorial/blob/main/langchain/figures/image-55.png"><img src="https://github.com/InternLM/tutorial/raw/main/langchain/figures/image-55.png" alt="Alt text" style="max-width: 100%;"></a></p>
+<p><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/figures/image-55.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/InternLM/tutorial/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/figures/image-55.png" alt="Alt text" style="max-width: 100%;"></a></p>
 <p>我们在仓库中也同步提供了上述所有脚本，可以查看该教程文件的同级目录的 <code class="notranslate">demo</code> 文件夹。</p>
-<h2><a href="https://github.com/InternLM/tutorial/blob/main/langchain/readme.md#6-%E4%BD%9C%E4%B8%9A"></a>6 作业</h2>
+<h2><a href="https://github.com/InternLM/tutorial/blob/f0880ecb002d57ffaf8f96b570014d87ee648e6e/langchain/readme.md#6-%E4%BD%9C%E4%B8%9A"></a>6 作业</h2>
 <p>提交方式：在各个班级对应的 GitHub Discussion 帖子中进行提交。</p>
 <p><strong>基础作业</strong>：</p>
 <p>复现课程知识库助手搭建过程 (截图)<br>
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/mattheliu/gitblog/assets/102272920/2e0e6fa3-9f7b-49a4-879a-65a1cfd0fe1c"><img src="https://github.com/mattheliu/gitblog/assets/102272920/2e0e6fa3-9f7b-49a4-879a-65a1cfd0fe1c" alt="Pasted image 20240109141319" style="max-width: 100%;"></a></p>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/2e0e6fa3-9f7b-49a4-879a-65a1cfd0fe1c"><img loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/2e0e6fa3-9f7b-49a4-879a-65a1cfd0fe1c" alt="Pasted image 20240109141319" style="max-width: 100%;"></a></p>
 <p><strong>进阶作业</strong>：</p>
 <p>选择一个垂直领域，收集该领域的专业资料构建专业知识库，并搭建专业问答助手，并在 <a href="https://openxlab.org.cn/apps" rel="nofollow">OpenXLab</a> 上成功部署（截图，并提供应用地址）<br>
 地址：<a href="https://openxlab.org.cn/apps/detail/leonliuzx/creat_csdiy_LM" rel="nofollow">creat_csdiy_LM</a></p>
@@ -624,7 +625,7 @@ git clone https://gitee.com/InternLM/InternLM.git</pre></div>
 <div class="comments" id="comments"></div>
 
 </div>
-    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://mattheliu.github.io">Leonliuzx-Blog</a></div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="/blog/">Leonliuzx-Blog</a></div>
 <div id="footer2">
     <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
 </div>
