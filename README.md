@@ -4,7 +4,7 @@
 
 GitHub Pages 从 `main` 分支的 `docs/` 目录发布静态文件。
 
-- [第 13 张盘 · 以前的我](https://mattheliu.github.io/zh/#jam/past) 可打开 [2025 年的《外星人的地球探索日志》](https://mattheliu.github.io/then/)。这份存档基于 [旧站](https://github.com/mattheliu/leonliuzx.github.io/tree/c4efa07081a6c2a942ff66073db15d5848970a7d)，适配了子路径和减少动态效果的设置。
+- [第 12 张盘 · 以前的我](https://mattheliu.github.io/zh/#jam/past) 可打开 [2025 年的《外星人的地球探索日志》](https://mattheliu.github.io/then/)。这份存档基于 [旧站](https://github.com/mattheliu/leonliuzx.github.io/tree/c4efa07081a6c2a942ff66073db15d5848970a7d)，适配了子路径和减少动态效果的设置。
 
 ## 本地预览
 
