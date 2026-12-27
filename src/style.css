@@ -611,3 +611,42 @@ dialog.register{color:var(--ink);background:var(--base);width:min(92vw,580px);bo
   .departing #contents,.departing #back{min-height:36px}
  }
 }
+
+/* On compact desks the keyboard uses the canvas or the full-size list.
+   Preserve direct taps on the same labels in the static composition. */
+.disk-slots .compact-box{display:none}
+@container (max-width:470px) or (max-height:326px){
+ .disk-slots button[aria-controls]{display:none}
+}
+@container (max-width:470px) or (max-height:434px){
+ .flat .disk-slots button[aria-controls]{display:none}
+ .flat .disk-slots .compact-box{display:grid;position:absolute;inset:0;height:calc(1.78 * var(--unit));grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(3,calc(.362 * var(--unit)))}
+ .compact-box span{grid-column:span 2}
+ .compact-box span:nth-child(9){grid-column:2/span 2}
+ .compact-box span:last-child{position:absolute;inset:auto 37.5% 0;height:calc(.57 * var(--unit))}
+ .compact-box span:hover{outline:2px solid var(--accent)}
+}
+#pickDisk{display:flex;align-items:center;gap:.5em;min-height:44px;padding:0 1em;margin:0 0 .82em;background:var(--soft);color:var(--ink);border-radius:2em;font-size:.87em;font-weight:535}
+#pickDisk:hover,.disk-picker [aria-pressed=true] b,.disk-picker em{color:var(--accent)}
+.disk-picker em{margin-left:auto;font-style:normal;font-size:.92em;flex-shrink:0}
+.disk-picker .regList{max-height:min(740px,calc(100dvh - 122px))}
+.disk-picker .regList small{display:block}
+dialog.register[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 12px);overflow:auto;overscroll-behavior:contain}
+.regTitle{gap:10px;flex-shrink:0}
+.regTitle .dismiss{flex:0 0 44px;height:44px}
+.regList{min-height:54px}
+.regList button span,.regTitle h2{min-width:0;overflow-wrap:anywhere}
+.open .regList button{scroll-margin:0}
+@media(max-height:420px){
+ .regTitle{padding:.25em 0}
+ .regTitle h2,.regTitle h2:lang(en){font-size:1.3rem}
+ dialog.register{padding-bottom:0}
+}
+#creditsList li span,#creditsList li b,#creditsList li i{min-width:0;overflow-wrap:anywhere}
+@media(max-width:460px){
+ #name{max-width:100%;white-space:normal;text-wrap:balance}
+}
+@media(forced-colors:active){
+ :is(a,button,canvas,summary):focus-visible{outline:3px solid Highlight}
+ #pickDisk,.regTitle .dismiss{border:1px solid ButtonText}
+}

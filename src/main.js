@@ -30,7 +30,11 @@ const small=matchMedia('(max-width:760px),(max-aspect-ratio:11/10)')
 const reduce=matchMedia('(prefers-reduced-motion:reduce)')
 const body=document.body
 const language=$('.switch'), alternate=location.protocol==='file:'?language.href:(cn?'../':'./zh/')
-let still=reduce.matches,bright=true,render=null,current='',lastLink=null
+const pauseKey='leon.desk.paused'
+function savedPause(){
+ try{return localStorage.getItem(pauseKey)==='1'}catch{return false}
+}
+let still=reduce.matches||savedPause(),bright=true,render=null,current='',lastLink=null
 let allCredits=false,pic=0,question=0,timer,track=-1
 let requestedDisk=-1,commitDisk=null,hotDisk=-1,loadingDisk=false
 const topics=['wave','v100','aaif']
@@ -144,6 +148,33 @@ function openRegister(){
  d.onclose=()=>d.remove()
  d.showModal()
  d.querySelector('[aria-current]').scrollIntoView({block:'nearest'})
+}
+function openDiskPicker(){
+ if(current!=='jam'||$('dialog[open]'))return
+ const d=document.createElement('dialog')
+ d.className='register disk-picker'
+ d.setAttribute('aria-labelledby','diskHeading')
+ d.innerHTML=`<div class="regTitle"><h2 id="diskHeading">${t('选一张<span class="song">盘</span>','Pick a <span class="slant">disk</span>')}</h2>
+  <button class="dismiss" aria-label="${t('关闭选盘','Close disk picker')}">${ico('x')}</button></div>
+  <div class="regList">${library.map((item,i)=>
+    `<button data-index="${i}" aria-pressed="${i===requestedDisk}">
+      <small>${two(i+1)}</small><span><b>${projectName(i)}</b></span>
+      ${i===requestedDisk?'<em>'+t('退盘','Eject')+'</em>':ico('arrow-right')}
+    </button>`).join('')}</div>`
+ d.onclick=e=>{
+   const btn=e.target.closest('[data-index]')
+   if(btn){
+     if(current!=='jam'){d.close();return}
+     d.close()
+     pickDisk(+btn.dataset.index)
+     title.focus()
+     title.scrollIntoView({block:'nearest'})
+   }else if(e.target.closest('.dismiss')||e.target===d)d.close()
+ }
+ d.onclose=()=>d.remove()
+ document.body.append(d)
+ d.showModal()
+ d.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
 }
 function paintMoment(animate){
  const row=chapter()
@@ -315,6 +346,7 @@ function stepPhoto(delta){
 function diskHint(i=hotDisk){
  if(current!=='jam')return
  hotDisk=loadingDisk?-1:i
+ if(hotDisk<0)$('#deskChoice').replaceChildren()
  const n=loadingDisk?requestedDisk:hotDisk>=0?hotDisk:track
  const item=library[n]
  const open=!loadingDisk&&track>=0&&n===track
@@ -332,6 +364,9 @@ function diskHint(i=hotDisk){
    stamp.innerHTML=item?
       `<i style="--shell:${item.color}" aria-hidden="true"></i><span>${two(n+1)} / ${library.length}</span><time>${item.year}</time>`:
       sectionMark(3,name('jam'))
+   const active=document.activeElement
+   if((!open&&$('#disk-detail').contains(active))||
+      (state!=='box'&&$('#past-shortcut').contains(active)))title.focus()
    $('#disk-detail').hidden=!open
    $('#past-shortcut').hidden=state!=='box'
    story.setAttribute('aria-busy',String(loadingDisk))
@@ -382,14 +417,34 @@ function mountSlots(){
    pad.append(b)
    return b
  })
+ // On a small still image, present the box as one control. A direct tap
+ // on a printed label still works, and keyboard activation opens the list.
+ const box=document.createElement('button')
+ box.className='compact-box'
+ box.setAttribute('aria-label',t('软盘盒，选一张盘','Disk box, pick a disk'))
+ box.setAttribute('aria-haspopup','dialog')
+ library.forEach((_,i)=>{
+   const label=document.createElement('span')
+   label.dataset.slot=i
+   label.onpointerenter=e=>{if(e.pointerType!=='touch')diskHint(i)}
+   label.onpointerleave=()=>diskHint(-1)
+   box.append(label)
+ })
+ box.onclick=e=>{
+   const slot=e.target.dataset.slot
+   if(e.detail&&slot!=null)pickDisk(+slot)
+   else openDiskPicker()
+ }
+ pad.append(box)
  $('.neighbors').after(pad)
  return buttons
 }
 function browseDisk(delta){
- const slots=$$('.disk-slots button')
+ const slots=$$('.disk-slots button[aria-controls]')
  const start=hotDisk>=0?hotDisk:requestedDisk
  const i=start<0?(delta>0?0:slots.length-1):(start+slots.length+delta)%slots.length
- slots[i].focus({preventScroll:true})
+ if(slots[i].getClientRects().length)slots[i].focus()
+ else $('#deskChoice').textContent=two(i+1)+' · '+projectName(i)
  // Focus can already be here after a pointer preview or a cancelled load.
  if(fallback)diskHint(i)
  else render?.pointDisk(i)
@@ -455,7 +510,8 @@ const cards={
  },
  jam(){
   const picks=[['bridge',t('声桥','Voice Bridge')],['silicon','silicon-ocr'],['ether','ETHER'],['opendal','OpenDAL']]
-  paper.innerHTML=`<div id="story" aria-live="polite" aria-atomic="true"><p id="disk-lead" class="voice"></p><div class="refs" id="past-shortcut">${picks.map(([id,lbl])=>go('jam/'+id,lbl)).join('')}${go('jam/past',t('第 12 张盘 · 以前的我','Disk 12 · Past Me'))}</div><div id="disk-detail" hidden></div></div>`
+  paper.innerHTML=`<button id="pickDisk" aria-haspopup="dialog">${ico('list')}${t('选一张盘','Pick a disk')}</button><div id="story" aria-live="polite" aria-atomic="true"><p id="disk-lead" class="voice"></p><div class="refs" id="past-shortcut">${picks.map(([id,lbl])=>go('jam/'+id,lbl)).join('')}${go('jam/past',t('第 12 张盘 · 以前的我','Disk 12 · Past Me'))}</div><div id="disk-detail" hidden></div></div>`
+  $('#pickDisk').onclick=openDiskPicker
   const buttons=mountSlots()
   hotDisk=-1
   loadingDisk=false
@@ -563,7 +619,7 @@ function describe(key){
    day:t('天亮了，小机器人抬手挡了挡光。','Daylight returns. The robot lifts a hand to shade its eyes.'),
    archive:t('小机器人指向了转盘边缘。','The robot points at the rim of the desk.')
  }[key]
- if(line)$('#deskChoice').replaceChildren(line)
+ if(line&&!current)$('#deskChoice').replaceChildren(line)
 }
 function showLabel(key){
  if(!key||current||!name(key))return
@@ -635,6 +691,7 @@ function choose(key,fromHistory=false,initial=false){
  const source=crossing?render.measurePassage(deskStage()):null
  narration.stop()
  current=key
+ $('#deskChoice').replaceChildren()
  $('.disk-slots')?.remove()
  const resetLabel=key==='jam'?t('退盘，重置视角','Eject and reset the view'):key==='mic'?t('放回卡片，重置视角','Put the card down and reset the view'):key==='photos'?t('放回照片，重置视角','Put the photo back and reset the view'):t('重置视角','Reset view')
  $('.reset').title=resetLabel
@@ -757,9 +814,18 @@ $('#sound').onclick=()=>{
  else audio.play().then(()=>notice('Late Lights  ·  00:24')).catch(()=>notice(t('暂时无法播放音乐。','Audio unavailable.')))
 }
 addEventListener('pagehide',()=>audio.pause())
-$('#motion').onclick=()=>setMotion(!still)
+$('#motion').onclick=()=>{
+ setMotion(!still)
+ try{
+   if(still)localStorage.setItem(pauseKey,'1')
+   else localStorage.removeItem(pauseKey)
+ }catch{}
+}
 $('#lighting').onclick=toggleLight
-reduce.onchange=()=>setMotion(reduce.matches)
+const syncMotion=()=>setMotion(reduce.matches||savedPause())
+reduce.onchange=syncMotion
+addEventListener('pageshow',e=>{if(e.persisted)syncMotion()})
+addEventListener('storage',e=>{if(!e.key||e.key===pauseKey)syncMotion()})
 $('.reset').onclick=()=>{if(current==='jam')pickDisk(-1);if(current==='mic')ask(-1);if(current==='photos')pickPhoto(-1);render?.reset()}
 $('#back').onclick=()=>{if(closeup)inspect();else choose(backTo)}
 $('.signature').onclick=e=>{
@@ -775,7 +841,10 @@ document.addEventListener('click',e=>{
    choose(go.dataset.open)
  }
 })
-addEventListener('popstate',()=>choose(location.hash.slice(1),true))
+addEventListener('popstate',()=>{
+ $('dialog[open]')?.close()
+ choose(location.hash.slice(1),true)
+})
 addEventListener('hashchange',()=>{if(location.hash.slice(1)!==route())choose(location.hash.slice(1),true)})
 document.addEventListener('keydown',e=>{
  if(e.metaKey||e.altKey||e.ctrlKey||$('dialog[open]'))return
@@ -796,10 +865,32 @@ document.addEventListener('keydown',e=>{
  }
  if(['ArrowLeft','ArrowRight'].includes(e.key)){
    const n=e.key==='ArrowLeft'?-1:1
-   if(current==='archive'){e.preventDefault();showMoment(at+n);return}
+   const area={
+     archive:'.trackbar,.nudge,#playMoment,#handle',
+     photos:'#enlarge,#prevPic,#nextPic',
+     mic:'.questions',
+     jam:'.disk-slots button'
+   }[current]
+   if(e.shiftKey||area&&e.target!==title&&e.target!==canvas&&!e.target.closest(area))return
+   if(current==='archive'){
+     e.preventDefault()
+     showMoment(at+n)
+     if(e.target.closest('.trackbar'))$('.trackbar button[aria-current=step]').focus()
+     return
+   }
    if(current==='photos'){e.preventDefault();stepPhoto(n);return}
-   if(current==='mic'){e.preventDefault();nextQuestion(n);return}
-   if(current==='jam'){e.preventDefault();browseDisk(n);return}
+   if(current==='mic'){
+     e.preventDefault()
+     nextQuestion(n)
+     if(e.target.closest('.questions'))$$('.questions button')[requested]?.focus()
+     return
+   }
+   if(current==='jam'){
+     e.preventDefault()
+     if(fallback&&$('.compact-box').getClientRects().length)openDiskPicker()
+     else browseDisk(n)
+     return
+   }
    if(fallback&&!current)return
    if(e.target===canvas||!current&&e.target===body){
      e.preventDefault()
@@ -809,6 +900,9 @@ document.addEventListener('keydown',e=>{
        render?.hover(selection)
      }else render?.rotate(n)
    }
+ }else if(e.target===title&&current==='jam'&&hotDisk>=0&&e.key==='Enter'){
+   e.preventDefault()
+   if(!e.repeat)pickDisk(hotDisk)
  }else if(e.target===canvas&&['Enter',' '].includes(e.key)){
    e.preventDefault()
    if(e.repeat)return
@@ -824,8 +918,19 @@ document.addEventListener('keydown',e=>{
    else render?.perform(selection)
  }
 })
-canvas.addEventListener('focus',()=>{if(canvas.matches(':focus-visible')&&!current)render?.hover(selection)})
+canvas.addEventListener('focus',()=>{if(canvas.matches(':focus-visible')&&!current){
+ $('#deskChoice').textContent=name(selection)
+ render?.hover(selection)
+}})
 canvas.addEventListener('blur',()=>render?.hover(''))
+for(const target of [canvas,title]){
+ target.addEventListener('blur',()=>{
+   if(current==='jam'&&$('#deskChoice').textContent){
+     render?.pointDisk(-1)
+     diskHint(-1)
+   }
+ })
+}
 for(const link of [...index,$('.begin'),$('.to-dial')]){
  for(const event of ['pointerenter','focus'])link.addEventListener(event,e=>{
    if(current||e.pointerType==='touch'||event==='focus'&&!link.matches(':focus-visible'))return
@@ -848,6 +953,7 @@ function syncPreview(key){
 function flatScene(key){
  if(!fallback){
    fallback=true
+   $('#preview').removeAttribute('aria-hidden')
    canvas.hidden=true;$('.gestures').hidden=true
    body.classList.add('flat','ready')
    render?.clearPassage()
@@ -886,7 +992,10 @@ async function bootScene(){
    ask,answerQuestion,questionHint,prompts:queries.map(q=>q[0]),
    pickPhoto,showPhoto,photoHint,zoomPhoto:()=>$('#enlarge')?.click(),
    pickDisk,diskHint,readDisk:i=>commitDisk?.(i),still:()=>still,small:()=>small.matches,highlight,describe,label:showLabel,light:toggleLight,
-   ready:()=>body.classList.add('ready'),
+   ready:()=>{
+     $('#preview').setAttribute('aria-hidden','true')
+     body.classList.add('ready')
+   },
    friend:on=>{$('.hi').hidden=!on},
    cn,reverse:()=>reverse,playMoment,index:()=>at,tick:i=>showMoment(i),detail:activate,inspect,greetPilot,home:()=>choose(''),
    dockHint:(visible,x,y)=>{
