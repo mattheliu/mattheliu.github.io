@@ -49,6 +49,7 @@ for(const cn of [true,false]){
 <body>
  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" width="0" height="0" aria-hidden="true">${symbols}${ticks}</svg>
  <a class="skip" href="#archive" data-open="archive">${t('直接阅读经历','Skip to experience')}</a>
+ <button id="quickMotion" class="skip" type="button">${t('暂停动画','Pause motion')}</button>
  <div id="folio"><span id="home" aria-hidden="true"></span>
   <header>
     <a class="signature" aria-label="${t('刘卓鑫，首页','Zhuoxin Liu, home')}" href="#home" data-home><img alt="" src="${dir}img/orbit.svg" width="42" height="42"><span>${t('刘卓鑫','Zhuoxin Liu')}</span><b>${t('回首页','Home')}</b></a>
@@ -89,13 +90,13 @@ for(const cn of [true,false]){
        </div>
      </div>
     </section>
-    <section id="reader" hidden aria-labelledby="title">
+    <section id="reader" hidden aria-label="${t('正文','Details')}">
      <div class="reader-top">
        <span id="position"></span>
        <button id="contents" hidden>${icon('list')}${t('目录','Index')}</button>
        <button id="back" hidden>${icon('arrow-left')}${t('回到经历盘','Back to timeline')}</button>
      </div>
-     <article>
+     <article role="none">
         <h1 id="title" tabindex="-1"></h1>
         <div id="content"></div>
      </article>

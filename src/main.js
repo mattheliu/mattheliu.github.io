@@ -153,10 +153,11 @@ function openDiskPicker(){
  if(current!=='jam'||$('dialog[open]'))return
  const d=document.createElement('dialog')
  d.className='register disk-picker'
- d.setAttribute('aria-labelledby','diskHeading')
- d.innerHTML=`<div class="regTitle"><h2 id="diskHeading">${t('选一张<span class="song">盘</span>','Pick a <span class="slant">disk</span>')}</h2>
+ const count=t(library.length+' 张软盘',library.length+' disks')
+ d.setAttribute('aria-label',t('选一张盘，共 ','Pick a disk, ')+count)
+ d.innerHTML=`<div class="regTitle"><h2 id="diskHeading" aria-live="polite" aria-atomic="true">${t('选一张<span class="song">盘</span>','Pick a <span class="slant">disk</span>')}</h2>
   <button class="dismiss" aria-label="${t('关闭选盘','Close disk picker')}">${ico('x')}</button></div>
-  <div class="regList">${library.map((item,i)=>
+  <div class="regList" role="group" aria-label="${count}">${library.map((item,i)=>
     `<button data-index="${i}" aria-pressed="${i===requestedDisk}">
       <small>${two(i+1)}</small><span><b>${projectName(i)}</b></span>
       ${i===requestedDisk?'<em>'+t('退盘','Eject')+'</em>':ico('arrow-right')}
@@ -174,6 +175,14 @@ function openDiskPicker(){
  d.onclose=()=>d.remove()
  document.body.append(d)
  d.showModal()
+ // Let the activation finish before announcing the number of disks.
+ setTimeout(()=>{
+   if(!d.open||document.activeElement!==d.querySelector('.dismiss'))return
+   const suffix=document.createElement('span')
+   suffix.className='sr'
+   suffix.textContent=t('，共 ', ', ')+count
+   d.querySelector('h2').append(suffix)
+ },320)
  d.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
 }
 function paintMoment(animate){
@@ -294,6 +303,7 @@ const oldSite=()=>{
  return dest.href
 }
 const projectName=i=>i<0?t('软盘盒','Disk box'):t(library[i].cn,library[i].en)
+const loadedDisk=i=>t('已打开第 '+(i+1)+' 张软盘，'+projectName(i)+'。','Opened disk '+(i+1)+' of '+library.length+', '+projectName(i)+'.')
 const diskPrompt=()=>usingTouch?t('长按预览，轻点读盘','Hold to preview, tap to load'):t('悬停预览，点击读盘','Hover to preview, click to load')
 function stepDisk(n){
  const count=library.length
@@ -357,6 +367,7 @@ function diskHint(i=hotDisk){
    story.dataset.mode=state
    if(title.textContent!==projectName(n))objectTitle(projectName(n))
    title.dataset.disk=item?.id||'box'
+   title.removeAttribute('aria-label')
    const intro=item?t(item.zhIntro,item.enIntro):t(
      '前十一张装着我做过的项目，点下面精选或直接抽盘都能读；最前面那张紫色的，是我以前的主页。',
      'Eleven projects in the box—pick a highlight below or pull any disk. The purple disk out front holds my old homepage.')
@@ -388,6 +399,7 @@ function pickDisk(i){
    return
  }
  requestedDisk=i
+ $('#diskStatus').textContent=''
  loadingDisk=true
  diskHint(-1)
  if(!render||fallback)commitDisk(i)
@@ -422,7 +434,6 @@ function mountSlots(){
  const box=document.createElement('button')
  box.className='compact-box'
  box.setAttribute('aria-label',t('软盘盒，选一张盘','Disk box, pick a disk'))
- box.setAttribute('aria-haspopup','dialog')
  library.forEach((_,i)=>{
    const label=document.createElement('span')
    label.dataset.slot=i
@@ -441,7 +452,8 @@ function mountSlots(){
 }
 function browseDisk(delta){
  const slots=$$('.disk-slots button[aria-controls]')
- const start=hotDisk>=0?hotDisk:requestedDisk
+ const focused=slots.indexOf(document.activeElement)
+ const start=focused>=0?focused:hotDisk>=0?hotDisk:requestedDisk
  const i=start<0?(delta>0?0:slots.length-1):(start+slots.length+delta)%slots.length
  if(slots[i].getClientRects().length)slots[i].focus()
  else $('#deskChoice').textContent=two(i+1)+' · '+projectName(i)
@@ -510,15 +522,16 @@ const cards={
  },
  jam(){
   const picks=[['bridge',t('声桥','Voice Bridge')],['silicon','silicon-ocr'],['ether','ETHER'],['opendal','OpenDAL']]
-  paper.innerHTML=`<button id="pickDisk" aria-haspopup="dialog">${ico('list')}${t('选一张盘','Pick a disk')}</button><div id="story" aria-live="polite" aria-atomic="true"><p id="disk-lead" class="voice"></p><div class="refs" id="past-shortcut">${picks.map(([id,lbl])=>go('jam/'+id,lbl)).join('')}${go('jam/past',t('第 12 张盘 · 以前的我','Disk 12 · Past Me'))}</div><div id="disk-detail" hidden></div></div>`
+  paper.innerHTML=`<button id="pickDisk">${ico('list')}${t('选一张盘','Pick a disk')}</button><div id="diskStatus" class="sr" role="status" aria-live="polite" aria-atomic="true"></div><div id="story"><p id="disk-lead" class="voice"></p><div class="refs" id="past-shortcut">${picks.map(([id,lbl])=>go('jam/'+id,lbl)).join('')}${go('jam/past',t('第 12 张盘 · 以前的我','Disk 12 · Past Me'))}</div><div id="disk-detail" hidden></div></div>`
   $('#pickDisk').onclick=openDiskPicker
-  const buttons=mountSlots()
+  let diskNotice
+  const buttons=mountSlots(),status=$('#diskStatus')
   hotDisk=-1
   loadingDisk=false
   requestedDisk=track
   commitDisk=i=>{
     if(current!=='jam'||requestedDisk!==i)return
-    const inserted=loadingDisk
+    const inserted=loadingDisk,previous=track
     loadingDisk=false
     track=i
     const record=library[i],detail=$('#disk-detail')
@@ -535,6 +548,22 @@ const cards={
       detail.innerHTML=`<p>${t(record.zhBody,record.enBody)}</p><div class="refs">${out}</div>`
     }else detail.replaceChildren()
     diskHint(-1)
+    // Announce only a completed drive operation, never a hover preview.
+    if(inserted){
+      const message=record?loadedDisk(i):
+        previous>=0?t('已退出“'+projectName(previous)+'”，回到软盘盒。','Ejected '+projectName(previous)+'. Back to the disk box.'):t('已回到软盘盒。','Back to the disk box.')
+      const origin=document.activeElement
+      clearTimeout(diskNotice)
+      diskNotice=setTimeout(()=>{
+        if(!status.isConnected||loadingDisk||track!==i||document.activeElement!==origin)return
+        // Safari may send a slot's activation through to the canvas.
+        // Keep the result in reading order without taking focus back from another control.
+        if(origin===canvas&&hotDisk<0){
+          title.setAttribute('aria-label',message)
+          title.focus({preventScroll:true})
+        }else status.textContent=message
+      },320)
+    }
     if(inserted&&record&&!still&&!fallback){
       detail.animate([{opacity:.18,transform:'translateY(-5px)'},{opacity:1,transform:'translateY(0)'}],{duration:315,easing:'cubic-bezier(.16,.74,.28,1)'})
     }
@@ -630,8 +659,24 @@ function showLabel(key){
    tag.style.left=tag.style.top=''
  }
 }
+// Rapidly crossing the whole desk can alternate large, contrasting stills.
+// Keep normal taps immediate. In a burst, show the last destination requested.
+let pendingView
+const recentViews=[]
+function cancelPendingView(){clearTimeout(pendingView)}
+for(const event of ['pointerdown','keydown','pagehide'])addEventListener(event,cancelPendingView,true)
 function choose(key,fromHistory=false,initial=false){
+ cancelPendingView()
  const [kind,slug]=key.split('/')
+ if(!fromHistory&&kind&&kind!==current){
+   const now=performance.now()
+   while(recentViews.length&&now-recentViews[0]>=360)recentViews.shift()
+   if(recentViews.length>=2){
+     pendingView=setTimeout(()=>choose(key),Math.ceil(360-(now-recentViews[0])))
+     return
+   }
+   recentViews.push(now)
+ }
  if(kind==='mic'){
    if(slug||fromHistory||current!=='mic')question=Math.max(0,topics.indexOf(slug))
    key='mic'
@@ -717,6 +762,7 @@ function choose(key,fromHistory=false,initial=false){
    if(key==='photos')canvas.setAttribute('aria-label',t('桌上有三张照片。左右键选照片，回车拿起或放大，空格和机器人打招呼。','Three prints. Arrow keys select a photo, Enter picks it up or enlarges it, Space greets the robot.'))
    if(key==='jam')canvas.setAttribute('aria-label',t('软盘盒。左右键预览，回车读盘，再按一次退盘。','Disk box. Arrow keys preview a project. Press Enter to load or eject a disk.'))
    $('#position').innerHTML=id>=0?sectionMark(id,labels[id]):name(key)
+   title.removeAttribute('aria-label')
    title.removeAttribute('data-disk')
    title.removeAttribute('data-chapter')
    allCredits=false
@@ -799,6 +845,7 @@ function setMotion(v){
  const log=$('.earth-log')
  if(log)log.href=oldSite()
  deskCaption()
+ $('#quickMotion').textContent=still?t('开启动画','Resume motion'):t('暂停动画','Pause motion')
  mark('#motion',still?'play':'pause',still?t('开启动画','Resume motion'):t('暂停动画','Pause motion'))
 }
 const audio=new Audio()
@@ -814,7 +861,7 @@ $('#sound').onclick=()=>{
  else audio.play().then(()=>notice('Late Lights  ·  00:24')).catch(()=>notice(t('暂时无法播放音乐。','Audio unavailable.')))
 }
 addEventListener('pagehide',()=>audio.pause())
-$('#motion').onclick=()=>{
+$('#quickMotion').onclick=$('#motion').onclick=()=>{
  setMotion(!still)
  try{
    if(still)localStorage.setItem(pauseKey,'1')
@@ -847,7 +894,13 @@ addEventListener('popstate',()=>{
 })
 addEventListener('hashchange',()=>{if(location.hash.slice(1)!==route())choose(location.hash.slice(1),true)})
 document.addEventListener('keydown',e=>{
- if(e.metaKey||e.altKey||e.ctrlKey||$('dialog[open]'))return
+ if(e.metaKey||e.altKey||e.ctrlKey)return
+ // A held Enter must not activate a sequence of buttons as focus moves.
+ if(e.repeat&&e.key==='Enter'&&e.target.closest('button,a[href]')){
+   e.preventDefault()
+   return
+ }
+ if($('dialog[open]'))return
  if(e.key==='Escape'){
    if(current==='jam'&&hotDisk>=0&&hotDisk!==track&&!loadingDisk){render?.pointDisk(-1);diskHint(-1);title.focus({preventScroll:true})}
    else if(closeup)inspect()
@@ -872,6 +925,8 @@ document.addEventListener('keydown',e=>{
      jam:'.disk-slots button'
    }[current]
    if(e.shiftKey||area&&e.target!==title&&e.target!==canvas&&!e.target.closest(area))return
+   // Keep single steps and free rotation, but never auto-cycle stills on hold.
+   if(area&&e.repeat){e.preventDefault();return}
    if(current==='archive'){
      e.preventDefault()
      showMoment(at+n)
@@ -900,9 +955,9 @@ document.addEventListener('keydown',e=>{
        render?.hover(selection)
      }else render?.rotate(n)
    }
- }else if(e.target===title&&current==='jam'&&hotDisk>=0&&e.key==='Enter'){
+ }else if(e.target===title&&current==='jam'&&(hotDisk>=0||track>=0)&&e.key==='Enter'){
    e.preventDefault()
-   if(!e.repeat)pickDisk(hotDisk)
+   if(!e.repeat)pickDisk(hotDisk>=0?hotDisk:track)
  }else if(e.target===canvas&&['Enter',' '].includes(e.key)){
    e.preventDefault()
    if(e.repeat)return
